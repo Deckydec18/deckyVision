@@ -12,12 +12,12 @@ const galleries: Gallery[] = [
     clips: [
       {
         id: 'coastal-1',
-        title: 'Sunrise Over the Pacific',
+        title: 'Sunrise Over Millport beach',
         description: 'Golden light breaking over the ocean horizon, revealing untouched shoreline.',
         videoUrl: '/videos/sample-1.mp4',
         thumbnail: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&auto=format&fit=crop',
         duration: '0:42',
-        location: 'Big Sur, California',
+        location: 'Isle of Cumbrae, Scotland, Uk',
       },
       {
         id: 'coastal-2',
