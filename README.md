@@ -1,0 +1,167 @@
+# Deckyvision — Drone Photography Portfolio
+
+A cinematic, professional portfolio website for drone photography and aerial cinematography. Built with Next.js 14, TypeScript, and Tailwind CSS.
+
+![Drone Portfolio](https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=1200&q=80&auto=format&fit=crop)
+
+## ✨ Features
+
+- 🎬 **Cinematic Hero** — Full-screen video background with elegant animations
+- 📸 **Gallery System** — Organized galleries with category filtering and lightbox viewer
+- 🔒 **Private Client Galleries** — Password-protected galleries for private sessions
+- 📱 **Fully Responsive** — Optimized for all devices
+- 🚀 **Static Export** — Deploys to GitHub Pages with zero server costs
+- 🎨 **Premium Design** — Dark cinematic theme with gold accents
+- ⚡ **Fast Performance** — Static generation, optimized assets, lazy loading
+
+## 🚀 Quick Start
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run start
+```
+
+## 📁 Project Structure
+
+```
+drone-portfolio/
+├── public/
+│   ├── videos/          # Video files (add your clips here)
+│   └── images/          # Thumbnail images
+├── src/
+│   ├── app/             # Next.js pages
+│   │   ├── page.tsx     # Home page
+│   │   ├── gallery/     # Gallery page
+│   │   ├── contact/     # Contact page
+│   │   └── client/      # Client portal + private galleries
+│   ├── components/      # React components
+│   ├── data/            # Gallery data & site config
+│   ├── lib/             # Utilities
+│   └── types/           # TypeScript types
+├── scripts/
+│   └── upload.mjs       # CLI tool to add clips
+└── .github/
+    └── workflows/
+        └── deploy.yml   # GitHub Pages deployment
+```
+
+## 🎥 Adding Your Videos
+
+### Method 1: Upload Script (Recommended)
+
+```bash
+# Add a clip to a gallery
+node scripts/upload.mjs \
+  --gallery "coastal-escapes" \
+  --title "Sunset Over the Bay" \
+  --video ./my-footage.mp4 \
+  --location "Malibu, CA" \
+  --duration "1:30" \
+  --desc "Golden hour flyover of the coastline" \
+  --thumb ./thumbnail.jpg
+```
+
+### Method 2: Manual
+
+1. Place your video file in `public/videos/`
+2. Edit `src/data/galleries.ts` to add a new clip entry
+3. Add the clip to the appropriate gallery's `clips` array
+
+### Hero Video
+
+Replace `public/videos/hero-reel.mp4` with your best drone footage (15-30 second loop recommended). The site will show a beautiful gradient fallback until you add your video.
+
+## 🔒 Private Client Galleries
+
+Create password-protected galleries for clients:
+
+1. Edit `src/data/client-galleries.ts`
+2. Add a new gallery with a unique `slug` and `password`
+3. Share the link: `yoursite.com/client/{slug}`
+4. Client enters the password to access their gallery
+
+Demo: Visit `/client/demo-session-2024` with password `demo2024`
+
+## 🌐 Deploying to GitHub Pages
+
+### Step 1: Create a GitHub Repository
+
+```bash
+git init
+git add .
+git commit -m "Initial commit - Deckyvision drone portfolio"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+git push -u origin main
+```
+
+### Step 2: Enable GitHub Pages
+
+1. Go to your repo on GitHub → **Settings** → **Pages**
+2. Under "Build and deployment", set **Source** to **GitHub Actions**
+3. The included workflow (`.github/workflows/deploy.yml`) will automatically build and deploy on every push to `main`
+
+### Step 3: Custom Domain (Optional)
+
+1. In GitHub Pages settings, add your custom domain
+2. Create a `CNAME` file in the `public/` folder with your domain
+3. Update your DNS settings to point to GitHub Pages
+
+### Step 4: Update Site Config
+
+Edit `src/data/site-config.ts` to customize:
+- Site name, tagline, description
+- Contact email
+- Social media links
+- About text and services
+
+## 🎨 Customization
+
+### Colors
+
+Edit `tailwind.config.ts` to change the color scheme:
+- `gold` — Primary accent color
+- `dark` — Background shades
+
+### Fonts
+
+The site uses:
+- **Bebas Neue** — Display/heading font
+- **Inter** — Body text font
+
+Change in `src/app/globals.css` (Google Fonts import).
+
+### Content
+
+- **Galleries**: `src/data/galleries.ts`
+- **Client galleries**: `src/data/client-galleries.ts`
+- **Site info**: `src/data/site-config.ts`
+
+## 📝 Contact Form Setup
+
+The contact form currently uses a simulated submission. To enable real form submissions:
+
+1. Sign up at [Formspree](https://formspree.io) (free tier available)
+2. Get your form endpoint
+3. Update the form submission handler in `src/app/contact/page.tsx`
+
+## 🛠️ Tech Stack
+
+- **Next.js 14** — React framework with App Router
+- **TypeScript** — Type safety
+- **Tailwind CSS** — Utility-first styling
+- **Framer Motion** — Smooth animations
+- **React Icons** — Beautiful icon set
+
+## 📄 License
+
+MIT — Use freely for your own portfolio!
