@@ -4,6 +4,9 @@ backend:
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
+  # Always authenticate against the production site, so login also works
+  # from deploy previews and localhost.
+  site_domain: deckyvision.netlify.app
 
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
