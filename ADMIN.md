@@ -25,7 +25,7 @@ Visit: **https://deckyvision.co.uk/admin/**
 1. **Login with GitHub** - Use your GitHub account to authenticate
 2. **Edit Content** - Use the visual editor to add/modify galleries
 3. **Save** - Changes create a commit in your repository
-4. **Deploy** - GitHub Pages automatically rebuilds the site
+4. **Deploy** - Netlify automatically rebuilds the site
 
 ## Adding a New Client
 
@@ -53,8 +53,8 @@ Visit: **https://deckyvision.co.uk/admin/**
 ## Image Uploads
 
 When you upload images through the CMS:
-- They're automatically saved to `/public/images/thumbnails/`
-- Referenced with the path `/images/thumbnails/filename.jpg`
+- They're automatically saved to `/public/images/uploads/`
+- Referenced with the path `/images/uploads/filename.jpg`
 - Committed directly to your GitHub repository
 
 ## Video URLs
@@ -72,22 +72,31 @@ You can get this from the Vimeo share/embed options.
 - **Config**: `/public/admin/config.yml`
 - **Data Storage**: `/src/data/galleries/*.json` and `/src/data/client-galleries/*.json`
 - **Backend**: GitHub (content stored in your repository)
-- **Auth**: GitHub OAuth via Netlify
+- **Auth**: GitHub OAuth via Netlify (OAuth provider installed on the Netlify site)
 
 ## First-Time Setup
 
-If this is your first time using the CMS, you'll need to:
+The CMS logs in with **GitHub**, using Netlify's OAuth service. That needs a
+GitHub OAuth App to be connected to this Netlify site (one-time setup):
 
-1. **Enable Netlify Identity** (one-time setup):
-   - Go to [Netlify](https://app.netlify.com/)
-   - Connect your GitHub repository
-   - Enable Identity service
-   - Enable Git Gateway
+1. **Create a GitHub OAuth App**
+   - On GitHub go to **Settings → Developer settings → OAuth Apps → New OAuth App**
+   - **Application name**: `Deckyvision CMS` (anything you like)
+   - **Homepage URL**: `https://deckyvision.co.uk`
+   - **Authorization callback URL**: `https://api.netlify.com/auth/done`
+   - Click **Register application**, then **Generate a new client secret**
+   - Keep the **Client ID** and **Client Secret** handy
 
-2. **Invite yourself**:
-   - In Netlify Identity, invite your email
-   - Accept the invitation
-   - You can now login at `/admin/`
+2. **Install it on Netlify**
+   - In Netlify, open Manage and search for 'OAuth'
+   - Choose **Install provider** → **GitHub**
+   - Paste the Client ID and Client Secret and save
+
+3. **Log in**
+   - Visit `/admin/`, click **Login with GitHub** and approve access
+   - Your GitHub account needs write access to `Deckydec18/deckyVision`
+
+> Netlify Identity and Git Gateway are **not** used by this setup.
 
 ## Support
 
