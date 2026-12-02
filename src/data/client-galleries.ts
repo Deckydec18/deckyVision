@@ -2,6 +2,27 @@ import { ClientGallery } from '@/types';
 
 const clientGalleries: ClientGallery[] = [
   {
+    id: 'test-client-session',
+    slug: 'test-client-dec2024',
+    title: 'Aerial Session — Test Client',
+    description: 'Your exclusive aerial photography and videography session. All clips are available for preview below.',
+    clientName: 'Test Client',
+    password: 'test123',
+    shootDate: '2024-12-02',
+    coverImage: '/images/thumbnails/Toronto.jpg',
+    clips: [
+      {
+        id: 'test-client-1',
+        title: 'Toronto Skyline Session',
+        description: 'Aerial footage from your private session, capturing the city skyline from above.',
+        videoUrl: 'https://player.vimeo.com/video/1251833614',
+        thumbnail: '/images/thumbnails/Toronto.jpg',
+        duration: '—',
+        location: 'Toronto, Canada',
+      },
+    ],
+  },
+  {
     id: 'demo-private-session',
     slug: 'demo-session-2024',
     title: 'Private Aerial Session — Demo Client',
