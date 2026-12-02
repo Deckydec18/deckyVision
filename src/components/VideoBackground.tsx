@@ -28,7 +28,7 @@ export default function VideoBackground({
   }, [videoLoaded]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden">
+    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
       {/* Gradient fallback (always visible behind video) */}
       <div className="absolute inset-0 bg-gradient-to-br from-dark-700 via-dark-800 to-dark-950" />
       <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-dark-900/30" />

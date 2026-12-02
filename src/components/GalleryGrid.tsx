@@ -35,10 +35,11 @@ export default function GalleryGrid({ galleries, showFilter = true }: GalleryGri
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
+              aria-pressed={activeCategory === cat}
               className={`relative px-4 py-2 text-sm font-medium rounded-sm transition-all duration-300 ${
                 activeCategory === cat
                   ? 'text-dark-900'
-                  : 'text-white/60 hover:text-white hover:bg-white/5'
+                  : 'text-white/70 hover:text-white hover:bg-white/5'
               }`}
             >
               {activeCategory === cat && (
@@ -76,7 +77,7 @@ export default function GalleryGrid({ galleries, showFilter = true }: GalleryGri
                     {gallery.clips.length} clips
                   </span>
                 </div>
-                <p className="text-white/50 text-sm max-w-2xl">
+                <p className="text-white/70 text-sm max-w-2xl">
                   {gallery.description}
                 </p>
               </div>
@@ -100,7 +101,7 @@ export default function GalleryGrid({ galleries, showFilter = true }: GalleryGri
       {/* Empty state */}
       {filteredGalleries.length === 0 && (
         <div className="text-center py-20">
-          <p className="text-white/40 text-lg">No clips found in this category.</p>
+          <p className="text-white/65 text-lg">No clips found in this category.</p>
         </div>
       )}
 

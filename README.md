@@ -1,6 +1,6 @@
 # Deckyvision — Drone Photography Portfolio
 
-A cinematic, professional portfolio website for drone photography and aerial cinematography. Built with Next.js 14, TypeScript, and Tailwind CSS.
+A cinematic portfolio website for an aspiring drone photographer building experience and offering affordable rates. Built with Next.js 16, TypeScript, and Tailwind CSS.
 
 ![Drone Portfolio](https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=1200&q=80&auto=format&fit=crop)
 
@@ -10,9 +10,11 @@ A cinematic, professional portfolio website for drone photography and aerial cin
 - 📸 **Gallery System** — Organized galleries with category filtering and lightbox viewer
 - 🔒 **Private Client Galleries** — Password-protected galleries for private sessions
 - 📱 **Fully Responsive** — Optimized for all devices
+- ♿ **Accessible** — Keyboard navigation, reduced motion support, WCAG AA contrast
 - 🚀 **Static Export** — Deploys to GitHub Pages with zero server costs
 - 🎨 **Premium Design** — Dark cinematic theme with gold accents
-- ⚡ **Fast Performance** — Static generation, optimized assets, lazy loading
+- ⚡ **Fast Performance** — Static generation, optimized fonts, lazy loading
+- 📧 **Working Contact Form** — Opens email client with pre-filled message
 
 ## 🚀 Quick Start
 
@@ -36,7 +38,10 @@ npm run start
 drone-portfolio/
 ├── public/
 │   ├── videos/          # Video files (add your clips here)
-│   └── images/          # Thumbnail images
+│   ├── images/          # Thumbnail images
+│   ├── og-image.jpg     # Social sharing preview image (add your own)
+│   ├── robots.txt       # Search engine directives
+│   └── sitemap.xml      # XML sitemap
 ├── src/
 │   ├── app/             # Next.js pages
 │   │   ├── page.tsx     # Home page
@@ -61,10 +66,10 @@ drone-portfolio/
 ```bash
 # Add a clip to a gallery
 node scripts/upload.mjs \
-  --gallery "coastal-escapes" \
+  --gallery "scottish-coastline" \
   --title "Sunset Over the Bay" \
   --video ./my-footage.mp4 \
-  --location "Malibu, CA" \
+  --location "Ayr, Scotland" \
   --duration "1:30" \
   --desc "Golden hour flyover of the coastline" \
   --thumb ./thumbnail.jpg
@@ -121,7 +126,7 @@ git push -u origin main
 Edit `src/data/site-config.ts` to customize:
 - Site name, tagline, description
 - Contact email
-- Social media links
+- Social media links (Instagram linked)
 - About text and services
 
 ## 🎨 Customization
@@ -138,7 +143,7 @@ The site uses:
 - **Bebas Neue** — Display/heading font
 - **Inter** — Body text font
 
-Change in `src/app/globals.css` (Google Fonts import).
+Fonts are loaded via `next/font` for optimal performance (zero layout shift).
 
 ### Content
 
@@ -146,21 +151,30 @@ Change in `src/app/globals.css` (Google Fonts import).
 - **Client galleries**: `src/data/client-galleries.ts`
 - **Site info**: `src/data/site-config.ts`
 
-## 📝 Contact Form Setup
+## 📧 Contact Form
 
-The contact form currently uses a simulated submission. To enable real form submissions:
+The contact form uses `mailto:` to open the user's email client with a pre-filled message. If no email client is configured, fallback buttons allow direct emailing or copying the email address.
 
-1. Sign up at [Formspree](https://formspree.io) (free tier available)
-2. Get your form endpoint
-3. Update the form submission handler in `src/app/contact/page.tsx`
+## 🖼️ Social Sharing Image
+
+Add an `og-image.jpg` (1200x630px) to the `public/` folder for social media preview cards when sharing your site.
 
 ## 🛠️ Tech Stack
 
-- **Next.js 14** — React framework with App Router
+- **Next.js 16** — React framework with App Router
 - **TypeScript** — Type safety
 - **Tailwind CSS** — Utility-first styling
 - **Framer Motion** — Smooth animations
 - **React Icons** — Beautiful icon set
+- **next/font** — Optimized font loading
+
+## ♿ Accessibility
+
+- Skip-to-content link for keyboard users
+- Full keyboard navigation support
+- Respects `prefers-reduced-motion`
+- WCAG AA color contrast compliance
+- Semantic HTML and ARIA labels
 
 ## 📄 License
 

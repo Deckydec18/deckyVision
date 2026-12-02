@@ -11,7 +11,7 @@ export default function NotFound() {
         <h1 className="font-display text-3xl text-white tracking-wider">
           LOST IN THE SKY
         </h1>
-        <p className="text-white/50 leading-relaxed">
+        <p className="text-white/70 leading-relaxed">
           This page has drifted out of range. Let&apos;s get you back on course.
         </p>
         <div className="flex items-center justify-center gap-4 pt-4">

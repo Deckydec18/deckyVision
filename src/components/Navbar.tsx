@@ -78,9 +78,6 @@ export default function Navbar() {
                 )}
               </Link>
             ))}
-            <Link href="/contact" className="ml-4 btn-primary !py-2.5 !px-6 text-sm">
-              Book a Session
-            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -125,21 +122,6 @@ export default function Navbar() {
                   </Link>
                 </motion.div>
               ))}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ delay: navLinks.length * 0.1, duration: 0.3 }}
-                className="mt-4"
-              >
-                <Link
-                  href="/contact"
-                  onClick={() => setIsOpen(false)}
-                  className="btn-primary text-lg"
-                >
-                  Book a Session
-                </Link>
-              </motion.div>
             </nav>
           </motion.div>
         )}

@@ -17,8 +17,8 @@ export default function Footer() {
                 {siteConfig.name.toUpperCase()}
               </span>
             </Link>
-            <p className="text-white/50 text-sm leading-relaxed max-w-sm">
-              {siteConfig.tagline}. Capturing breathtaking perspectives with professional drone cinematography.
+            <p className="text-white/70 text-sm leading-relaxed max-w-sm">
+              {siteConfig.tagline}. Building my portfolio and offering affordable aerial content while gaining experience.
             </p>
           </div>
 
@@ -37,7 +37,7 @@ export default function Footer() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-white/50 text-sm hover:text-gold transition-colors duration-200 w-fit"
+                  className="text-white/70 text-sm hover:text-gold transition-colors duration-200 w-fit"
                 >
                   {link.label}
                 </Link>
@@ -86,7 +86,7 @@ export default function Footer() {
                 <HiEnvelope size={18} />
               </a>
             </div>
-            <p className="text-white/40 text-sm">
+            <p className="text-white/65 text-sm">
               {siteConfig.email}
             </p>
           </div>

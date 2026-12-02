@@ -62,7 +62,7 @@ export default function ClientAccess({ gallery }: ClientAccessProps) {
             <h1 className="font-display text-3xl text-white tracking-wider">
               PRIVATE GALLERY
             </h1>
-            <p className="text-white/50 text-sm">
+            <p className="text-white/70 text-sm">
               This gallery is private. Enter the access code provided to you to view your content.
             </p>
           </div>
@@ -138,7 +138,7 @@ export default function ClientAccess({ gallery }: ClientAccessProps) {
           <p className="text-white/60 text-base max-w-2xl leading-relaxed">
             {gallery.description}
           </p>
-          <div className="flex items-center gap-4 text-white/40 text-sm">
+          <div className="flex items-center gap-4 text-white/65 text-sm">
             <span className="flex items-center gap-1.5">
               <HiCalendarDays size={16} className="text-gold" />
               {new Date(gallery.shootDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
@@ -158,6 +158,9 @@ export default function ClientAccess({ gallery }: ClientAccessProps) {
           <img
             src={gallery.coverImage}
             alt={gallery.title}
+            width={1200}
+            height={514}
+            loading="lazy"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 to-transparent" />
@@ -173,11 +176,23 @@ export default function ClientAccess({ gallery }: ClientAccessProps) {
               transition={{ delay: 0.1 * index, duration: 0.5 }}
               className="group relative rounded-lg overflow-hidden bg-dark-600 card-hover cursor-pointer"
               onClick={() => setSelectedClip(clip)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedClip(clip);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Play ${clip.title}`}
             >
               <div className="relative aspect-video overflow-hidden">
                 <img
                   src={clip.thumbnail}
                   alt={clip.title}
+                  width={600}
+                  height={338}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/40 transition-all duration-500">
@@ -187,16 +202,18 @@ export default function ClientAccess({ gallery }: ClientAccessProps) {
                     </svg>
                   </div>
                 </div>
-                <div className="absolute top-3 right-3 px-2 py-1 rounded bg-black/60 text-white text-xs font-medium backdrop-blur-sm flex items-center gap-1">
-                  <HiClock size={12} />
-                  {clip.duration}
-                </div>
+                {!clip.videoUrl.includes('vimeo.com') && clip.duration && clip.duration !== '—' && (
+                  <div className="absolute top-3 right-3 px-2 py-1 rounded bg-black/60 text-white text-xs font-medium backdrop-blur-sm flex items-center gap-1">
+                    <HiClock size={12} />
+                    {clip.duration}
+                  </div>
+                )}
               </div>
               <div className="p-4 space-y-2">
                 <h3 className="text-white font-semibold text-sm group-hover:text-gold transition-colors">
                   {clip.title}
                 </h3>
-                <p className="text-white/40 text-xs line-clamp-2">{clip.description}</p>
+                <p className="text-white/65 text-xs line-clamp-2">{clip.description}</p>
                 {clip.location && (
                   <div className="flex items-center gap-1 text-white/30 text-xs">
                     <HiMapPin size={12} />

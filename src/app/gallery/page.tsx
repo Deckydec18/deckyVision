@@ -21,7 +21,7 @@ export default function GalleryPage() {
             <h1 className="font-display text-4xl md:text-6xl text-white tracking-wider">
               THE GALLERY
             </h1>
-            <p className="text-white/50 text-base max-w-2xl leading-relaxed">
+            <p className="text-white/70 text-base max-w-2xl leading-relaxed">
               A curated collection of aerial cinematography — from sweeping landscapes and towering
               mountains to vibrant cityscapes and commercial projects.
             </p>

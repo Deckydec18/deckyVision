@@ -31,6 +31,9 @@ export default function HomePage() {
                   <img
                     src={siteConfig.aboutImage}
                     alt="Drone pilot at work"
+                    width={800}
+                    height={1000}
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-dark-900/60 to-transparent" />
@@ -52,6 +55,9 @@ export default function HomePage() {
                     THE PILOT BEHIND<br />
                     <span className="text-gradient-gold">THE LENS</span>
                   </h2>
+                  <p className="text-gold/70 text-sm font-medium tracking-wider uppercase">
+                    Aspiring &amp; Affordable
+                  </p>
                   <div className="accent-line" />
                 </div>
 
@@ -110,6 +116,9 @@ export default function HomePage() {
                   <img
                     src={gallery.coverImage}
                     alt={gallery.title}
+                    width={600}
+                    height={800}
+                    loading="lazy"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
@@ -120,10 +129,10 @@ export default function HomePage() {
                     <h3 className="font-display text-2xl text-white tracking-wider">
                       {gallery.title}
                     </h3>
-                    <p className="text-white/50 text-sm line-clamp-2">
+                    <p className="text-white/70 text-sm line-clamp-2">
                       {gallery.description}
                     </p>
-                    <div className="flex items-center gap-2 text-white/40 text-xs group-hover:text-gold transition-colors">
+                    <div className="flex items-center gap-2 text-white/65 text-xs group-hover:text-gold transition-colors">
                       <span>{gallery.clips.length} clips</span>
                       <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -162,7 +171,7 @@ export default function HomePage() {
                     <h3 className="font-display text-xl text-white tracking-wider">
                       {service.title}
                     </h3>
-                    <p className="text-white/50 text-sm leading-relaxed">
+                    <p className="text-white/70 text-sm leading-relaxed">
                       {service.description}
                     </p>
                   </div>
@@ -180,17 +189,17 @@ export default function HomePage() {
         <div className="relative container-wide">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { value: '500+', label: 'Flight Hours' },
-              { value: '50+', label: 'Projects' },
               { value: '4K', label: 'Resolution' },
-              { value: '100%', label: 'Passion' },
+              { value: 'DJI', label: 'Mini 4K' },
+              { value: '100%', label: 'Dedication' },
+              { value: '£', label: 'Budget-Friendly' },
             ].map((stat, i) => (
               <ScrollReveal key={stat.label} delay={i * 0.1}>
                 <div className="space-y-2">
                   <p className="font-display text-4xl md:text-5xl text-gradient-gold tracking-wider">
                     {stat.value}
                   </p>
-                  <p className="text-white/40 text-sm tracking-wider uppercase">
+                  <p className="text-white/65 text-sm tracking-wider uppercase">
                     {stat.label}
                   </p>
                 </div>
@@ -210,6 +219,9 @@ export default function HomePage() {
                 <img
                   src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80&auto=format&fit=crop"
                   alt=""
+                  width={1200}
+                  height={800}
+                  loading="lazy"
                   className="w-full h-full object-cover opacity-20"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/80 to-dark-900/60" />
@@ -222,7 +234,7 @@ export default function HomePage() {
                   <span className="text-gradient-gold">FROM A NEW PERSPECTIVE?</span>
                 </h2>
                 <p className="text-white/60 leading-relaxed">
-                  Let&apos;s create something extraordinary together. Whether it&apos;s a landscape, commercial project, or private session — I&apos;d love to hear your vision.
+                  I&apos;m building my portfolio and offering my services at reduced rates while I gain experience. If you&apos;re looking for aerial content on a budget, let&apos;s work together — I&apos;d love to hear your vision.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
                   <Link href="/contact" className="btn-primary">

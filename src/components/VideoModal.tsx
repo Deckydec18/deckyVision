@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { HiXMark, HiMapPin, HiClock } from 'react-icons/hi2';
 import { Clip } from '@/types';
 
@@ -10,8 +10,19 @@ interface VideoModalProps {
   onClose: () => void;
 }
 
+function isVimeoUrl(url: string): boolean {
+  return url.includes('vimeo.com');
+}
+
+function getVimeoId(url: string): string | null {
+  const match = url.match(/video\/(\d+)/);
+  return match ? match[1] : null;
+}
+
 export default function VideoModal({ clip, onClose }: VideoModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
+  const isVimeo = isVimeoUrl(clip.videoUrl);
+  const vimeoId = isVimeo ? getVimeoId(clip.videoUrl) : null;
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -55,15 +66,26 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
 
         {/* Video player */}
         <div className="relative aspect-video bg-black">
-          <video
-            src={clip.videoUrl}
-            controls
-            autoPlay
-            className="w-full h-full object-contain"
-            poster={clip.thumbnail}
-          >
-            Your browser does not support the video tag.
-          </video>
+          {isVimeo && vimeoId ? (
+            <iframe
+              src={`https://player.vimeo.com/video/${vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479`}
+              className="absolute inset-0 w-full h-full"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              title={clip.title}
+            />
+          ) : (
+            <video
+              src={clip.videoUrl}
+              controls
+              autoPlay
+              className="w-full h-full object-contain"
+              poster={clip.thumbnail}
+            >
+              Your browser does not support the video tag.
+            </video>
+          )}
         </div>
 
         {/* Clip info */}
@@ -71,18 +93,18 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
           <h2 className="text-white font-display text-2xl tracking-wider">
             {clip.title}
           </h2>
-          <p className="text-white/60 text-sm leading-relaxed">
+          <p className="text-white/70 text-sm leading-relaxed">
             {clip.description}
           </p>
           <div className="flex items-center gap-4 pt-1">
             {clip.location && (
-              <span className="flex items-center gap-1.5 text-white/40 text-xs">
+              <span className="flex items-center gap-1.5 text-white/60 text-xs">
                 <HiMapPin size={14} className="text-gold" />
                 {clip.location}
               </span>
             )}
-            {clip.duration && (
-              <span className="flex items-center gap-1.5 text-white/40 text-xs">
+            {clip.duration && clip.duration !== '—' && (
+              <span className="flex items-center gap-1.5 text-white/60 text-xs">
                 <HiClock size={14} className="text-gold" />
                 {clip.duration}
               </span>

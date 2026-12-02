@@ -17,13 +17,25 @@ interface GalleryCardProps {
 export default function GalleryCard({ clip, galleryId, onPlay, index = 0 }: GalleryCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false);
 
+  const handleClick = () => onPlay(clip);
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onPlay(clip);
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1, duration: 0.5 }}
       className="group relative rounded-lg overflow-hidden bg-dark-600 card-hover cursor-pointer"
-      onClick={() => onPlay(clip)}
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={0}
+      aria-label={`Play ${clip.title}`}
     >
       {/* Thumbnail */}
       <div className="relative aspect-video overflow-hidden">
@@ -47,11 +59,13 @@ export default function GalleryCard({ clip, galleryId, onPlay, index = 0 }: Gall
           </div>
         </div>
 
-        {/* Duration badge */}
-        <div className="absolute top-3 right-3 px-2 py-1 rounded bg-black/60 text-white text-xs font-medium backdrop-blur-sm flex items-center gap-1">
-          <HiClock size={12} />
-          {clip.duration}
-        </div>
+        {/* Duration badge - only show for local videos */}
+        {!clip.videoUrl.includes('vimeo.com') && clip.duration && clip.duration !== '—' && (
+          <div className="absolute top-3 right-3 px-2 py-1 rounded bg-black/60 text-white text-xs font-medium backdrop-blur-sm flex items-center gap-1">
+            <HiClock size={12} />
+            {clip.duration}
+          </div>
+        )}
       </div>
 
       {/* Info */}
@@ -59,7 +73,7 @@ export default function GalleryCard({ clip, galleryId, onPlay, index = 0 }: Gall
         <h3 className="text-white font-semibold text-sm group-hover:text-gold transition-colors duration-300 line-clamp-2">
           {clip.title}
         </h3>
-        <p className="text-white/40 text-xs line-clamp-2">
+        <p className="text-white/65 text-xs line-clamp-2">
           {clip.description}
         </p>
         {clip.location && (

@@ -23,7 +23,7 @@ export default function ClientPage() {
               CLIENT<br />
               <span className="text-gradient-gold">PORTAL</span>
             </h1>
-            <p className="text-white/50 text-base max-w-lg mx-auto leading-relaxed">
+            <p className="text-white/70 text-base max-w-lg mx-auto leading-relaxed">
               Access your private gallery using the unique link or access code provided to you.
               View, enjoy, and download your exclusive aerial content.
             </p>
@@ -37,7 +37,7 @@ export default function ClientPage() {
             <h2 className="font-display text-2xl text-white tracking-wider">
               HAVE A PRIVATE LINK?
             </h2>
-            <p className="text-white/50 text-sm">
+            <p className="text-white/70 text-sm">
               If you received a private gallery link, simply navigate to it directly.
               Your link looks like: <code className="text-gold/80 bg-gold/5 px-2 py-1 rounded text-xs">/client/your-session-name</code>
             </p>
@@ -95,7 +95,7 @@ export default function ClientPage() {
                 >
                   <span className="font-display text-3xl text-gradient-gold">{item.step}</span>
                   <h3 className="text-white font-semibold text-sm">{item.title}</h3>
-                  <p className="text-white/40 text-xs leading-relaxed">{item.description}</p>
+                  <p className="text-white/65 text-xs leading-relaxed">{item.description}</p>
                 </motion.div>
               ))}
             </div>
@@ -108,7 +108,7 @@ export default function ClientPage() {
             <p className="text-gold/80 text-sm font-medium">
               Demo Access
             </p>
-            <p className="text-white/50 text-xs">
+            <p className="text-white/70 text-xs">
               Try the demo gallery: <Link href="/client/demo-session-2024" className="text-gold underline underline-offset-2 hover:text-gold-light">/client/demo-session-2024</Link> — Password: <code className="text-gold">demo2024</code>
             </p>
           </div>

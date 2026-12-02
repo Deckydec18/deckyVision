@@ -29,7 +29,7 @@ export default function ClientGalleryPage({ params }: PageProps) {
           <h1 className="font-display text-4xl text-white tracking-wider">
             GALLERY NOT FOUND
           </h1>
-          <p className="text-white/50">
+          <p className="text-white/70">
             This private gallery link is invalid or has expired.
           </p>
         </div>

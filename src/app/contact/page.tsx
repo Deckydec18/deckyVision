@@ -21,8 +21,13 @@ export default function ContactPage() {
     e.preventDefault();
     setSending(true);
 
-    // Simulate form submission (replace with Formspree, Netlify Forms, etc.)
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const subject = encodeURIComponent(`New Enquiry: ${formState.project || 'General'} – from ${formState.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formState.name}\nEmail: ${formState.email}\nProject Type: ${formState.project}\n\nMessage:\n${formState.message}`
+    );
+    const mailtoLink = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+
+    window.location.href = mailtoLink;
 
     setSending(false);
     setSubmitted(true);
@@ -39,12 +44,14 @@ export default function ContactPage() {
               Get in Touch
             </span>
             <h1 className="font-display text-4xl md:text-6xl text-white tracking-wider">
-              LET&apos;S CREATE<br />
-              <span className="text-gradient-gold">SOMETHING EPIC</span>
+              LET&apos;S WORK<br />
+              <span className="text-gradient-gold">TOGETHER</span>
             </h1>
-            <p className="text-white/50 text-base leading-relaxed">
-              Have a project in mind? Whether it&apos;s a commercial shoot, real estate flyover,
-              private session, or creative collaboration — I&apos;d love to hear about it.
+            <p className="text-white/70 text-base leading-relaxed">
+              I&apos;m currently building my portfolio and gaining experience, which means
+              you get quality aerial content at significantly reduced rates. Whether it&apos;s
+              a small business promo, a real estate flyover, a private session, or a creative
+              project — I&apos;d love the chance to work with you.
             </p>
             <div className="accent-line" />
           </div>
@@ -65,16 +72,33 @@ export default function ContactPage() {
                   </svg>
                 </div>
                 <h3 className="font-display text-2xl text-white tracking-wider">
-                  MESSAGE SENT
+                  MESSAGE READY
                 </h3>
-                <p className="text-white/60">
-                  Thanks for reaching out! I&apos;ll get back to you within 24 hours.
+                <p className="text-white/70">
+                  Your email client should have opened with a pre-filled message. If it didn&apos;t, you can reach me directly:
                 </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="btn-primary !py-3"
+                  >
+                    <HiEnvelope size={18} />
+                    Email Me Directly
+                  </a>
+                  <button
+                    onClick={() => {
+                      navigator.clipboard.writeText(siteConfig.email);
+                    }}
+                    className="btn-secondary !py-3"
+                  >
+                    Copy Email Address
+                  </button>
+                </div>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="btn-secondary mt-4"
+                  className="text-white/60 hover:text-gold text-sm underline underline-offset-4 transition-colors mt-2"
                 >
-                  Send Another
+                  ← Send another message
                 </button>
               </motion.div>
             ) : (
@@ -177,7 +201,7 @@ export default function ContactPage() {
                       <HiEnvelope size={18} />
                     </div>
                     <div>
-                      <p className="text-white/40 text-xs uppercase tracking-wider">Email</p>
+                      <p className="text-white/65 text-xs uppercase tracking-wider">Email</p>
                       <p className="text-white text-sm">{siteConfig.email}</p>
                     </div>
                   </div>
@@ -189,7 +213,7 @@ export default function ContactPage() {
                       <HiMapPin size={18} />
                     </div>
                     <div>
-                      <p className="text-white/40 text-xs uppercase tracking-wider">Based In</p>
+                      <p className="text-white/65 text-xs uppercase tracking-wider">Based In</p>
                       <p className="text-white text-sm">Available Worldwide</p>
                     </div>
                   </div>
@@ -201,7 +225,7 @@ export default function ContactPage() {
                       <HiPhone size={18} />
                     </div>
                     <div>
-                      <p className="text-white/40 text-xs uppercase tracking-wider">Availability</p>
+                      <p className="text-white/65 text-xs uppercase tracking-wider">Availability</p>
                       <p className="text-white text-sm">Mon — Sat, 7am — 7pm</p>
                     </div>
                   </div>
@@ -251,19 +275,19 @@ export default function ContactPage() {
                 </h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-white/50">Drone</span>
+                    <span className="text-white/70">Drone</span>
                     <span className="text-white">DJI Mini 4K</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-white/50">Resolution</span>
+                    <span className="text-white/70">Resolution</span>
                     <span className="text-white">4K UHD</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-white/50">Sensor</span>
+                    <span className="text-white/70">Sensor</span>
                     <span className="text-white">1/2.3&quot; CMOS</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-white/50">Max Flight</span>
+                    <span className="text-white/70">Max Flight</span>
                     <span className="text-white">31 min</span>
                   </div>
                 </div>
