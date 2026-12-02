@@ -70,11 +70,7 @@ export default function Navbar() {
               >
                 {link.label}
                 {pathname === link.href && (
-                  <motion.div
-                    layoutId="navbar-indicator"
-                    className="absolute bottom-0 left-4 right-4 h-px bg-gold"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
+                  <div className="absolute bottom-0 left-4 right-4 h-px bg-gold" />
                 )}
               </Link>
             ))}

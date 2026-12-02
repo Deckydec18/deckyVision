@@ -105,7 +105,7 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
           {isVimeo && vimeoId ? (
             <iframe
               ref={playerRef}
-              src={`https://player.vimeo.com/video/${vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479&controls=0&quality=1080p&playsinline=0`}
+              src={`https://player.vimeo.com/video/${vimeoId}`}
               className="absolute inset-0 w-full h-full pointer-events-none"
               allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
               allowFullScreen

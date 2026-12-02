@@ -43,10 +43,8 @@ export default function GalleryGrid({ galleries, showFilter = true }: GalleryGri
               }`}
             >
               {activeCategory === cat && (
-                <motion.div
-                  layoutId="category-pill"
+                <div
                   className="absolute inset-0 bg-gold rounded-sm"
-                  transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                 />
               )}
               <span className="relative z-10 capitalize">{cat}</span>
