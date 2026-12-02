@@ -25,7 +25,8 @@ export default async function ClientGalleryPage({ params }: PageProps) {
   const { slug } = await params;
   
   // Normalize the slug to handle edge cases (trailing slashes, whitespace, etc.)
-  const normalizedSlug = slug.trim().toLowerCase();
+  // Replace spaces with hyphens for a better client experience
+  const normalizedSlug = slug.trim().replace(/\s+/g, '-').toLowerCase();
   const gallery = clientGalleries.find((g) => g.slug.toLowerCase() === normalizedSlug);
 
   if (!gallery) {

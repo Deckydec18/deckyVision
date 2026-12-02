@@ -47,7 +47,7 @@ export default function ClientPage() {
                 <input
                   type="text"
                   value={accessCode}
-                  onChange={(e) => setAccessCode(e.target.value.replace(/[^a-z0-9-]/gi, ''))}
+                  onChange={(e) => setAccessCode(e.target.value.trimStart().replace(/\s+/g, '-').replace(/[^a-z0-9-]/gi, ''))}
                   placeholder="session-name"
                   className="w-full pl-16 pr-4 py-3.5 bg-dark-700 border border-white/10 rounded-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-gold/50 transition-all text-sm"
                 />
