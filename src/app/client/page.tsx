@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { HiLockClosed, HiArrowRight } from 'react-icons/hi2';
 import ScrollReveal from '@/components/ScrollReveal';
-import clientGalleries from '@/data/client-index';
 
 export default function ClientPage() {
   const [accessCode, setAccessCode] = useState('');
@@ -102,17 +101,6 @@ export default function ClientPage() {
           </div>
         </ScrollReveal>
 
-        {/* Demo note */}
-        <ScrollReveal delay={0.4}>
-          <div className="p-6 rounded-lg border border-gold/10 bg-gold/5 text-center space-y-2">
-            <p className="text-gold/80 text-sm font-medium">
-              Demo Access
-            </p>
-            <p className="text-white/70 text-xs">
-              Try the demo gallery: <Link href="/client/demo-session-2024" className="text-gold underline underline-offset-2 hover:text-gold-light">/client/demo-session-2024</Link> — Password: <code className="text-gold">demo2024</code>
-            </p>
-          </div>
-        </ScrollReveal>
       </div>
     </div>
   );
