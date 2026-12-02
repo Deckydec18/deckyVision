@@ -33,6 +33,14 @@ export default function VideoBackground({
       <div className="absolute inset-0 bg-gradient-to-br from-dark-700 via-dark-800 to-dark-950" />
       <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-dark-900/30" />
 
+      {/* Poster image - always show as fallback when video isn't loaded */}
+      {poster && !videoLoaded && (
+        <div
+          className="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000"
+          style={{ backgroundImage: `url(${poster})` }}
+        />
+      )}
+
       {/* Video element */}
       {!videoError && (
         <video
@@ -50,14 +58,6 @@ export default function VideoBackground({
         >
           <source src={src} type="video/mp4" />
         </video>
-      )}
-
-      {/* Poster fallback */}
-      {poster && !videoLoaded && !videoError && (
-        <div
-          className="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000"
-          style={{ backgroundImage: `url(${poster})` }}
-        />
       )}
 
       {/* Dark overlay */}
