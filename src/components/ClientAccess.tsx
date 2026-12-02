@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiLockClosed, HiEye, HiEyeSlash, HiMapPin, HiClock, HiCalendarDays } from 'react-icons/hi2';
+import { HiLockClosed, HiEye, HiEyeSlash, HiMapPin, HiClock, HiCalendarDays, HiShieldCheck } from 'react-icons/hi2';
 import { ClientGallery, Clip } from '@/types';
 import { isGalleryAuthenticated, setGalleryAuthenticated } from '@/lib/utils';
 import VideoModal from './VideoModal';
@@ -12,7 +12,8 @@ interface ClientAccessProps {
 }
 
 export default function ClientAccess({ gallery }: ClientAccessProps) {
-  const [authenticated, setAuthenticated] = useState(false);
+  const hasPassword = !!gallery.password;
+  const [authenticated, setAuthenticated] = useState(!hasPassword);
   const [password, setPassword] = useState('');
   const [error, setError] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -20,9 +21,13 @@ export default function ClientAccess({ gallery }: ClientAccessProps) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setAuthenticated(isGalleryAuthenticated(gallery.slug));
+    if (hasPassword) {
+      setAuthenticated(isGalleryAuthenticated(gallery.slug));
+    } else {
+      setAuthenticated(true);
+    }
     setLoading(false);
-  }, [gallery.slug]);
+  }, [gallery.slug, hasPassword]);
 
   const handlePasswordSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,8 +49,8 @@ export default function ClientAccess({ gallery }: ClientAccessProps) {
     );
   }
 
-  // Password gate
-  if (!authenticated) {
+  // Password gate (only for galleries with a password)
+  if (hasPassword && !authenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4 pt-20">
         <motion.div
@@ -129,8 +134,10 @@ export default function ClientAccess({ gallery }: ClientAccessProps) {
           className="space-y-4"
         >
           <div className="flex items-center gap-3 text-gold">
-            <HiLockClosed size={16} />
-            <span className="text-xs font-medium tracking-wider uppercase">Private Gallery</span>
+            {hasPassword ? <HiLockClosed size={16} /> : <HiShieldCheck size={16} />}
+            <span className="text-xs font-medium tracking-wider uppercase">
+              {hasPassword ? 'Private Gallery' : 'Your Gallery'}
+            </span>
           </div>
           <h1 className="font-display text-3xl md:text-5xl text-white tracking-wider">
             {gallery.title}

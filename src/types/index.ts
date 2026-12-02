@@ -25,7 +25,7 @@ export interface ClientGallery {
   title: string;
   description: string;
   clientName: string;
-  password: string;
+  password?: string;
   shootDate: string;
   coverImage: string;
   clips: Clip[];

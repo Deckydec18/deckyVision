@@ -214,7 +214,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-white/65 text-xs uppercase tracking-wider">Based In</p>
-                      <p className="text-white text-sm">Available Worldwide</p>
+                      <p className="text-white text-sm">Glasgow,Scotland</p>
                     </div>
                   </div>
                 </div>
@@ -226,7 +226,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-white/65 text-xs uppercase tracking-wider">Availability</p>
-                      <p className="text-white text-sm">Mon — Sat, 7am — 7pm</p>
+                      <p className="text-white text-sm">Sat — Sun, 7am — 7pm</p>
                     </div>
                   </div>
                 </div>
@@ -288,7 +288,7 @@ export default function ContactPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-white/70">Max Flight</span>
-                    <span className="text-white">31 min</span>
+                    <span className="text-white">45 min</span>
                   </div>
                 </div>
               </div>
