@@ -10,6 +10,8 @@ interface VideoModalProps {
   onClose: () => void;
 }
 
+const VIMEO_PLAYER_ID = 'video-player';
+
 function isVimeoUrl(url: string): boolean {
   return url.includes('vimeo.com');
 }
@@ -23,23 +25,33 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [playerReady, setPlayerReady] = useState(false);
   const isVimeo = isVimeoUrl(clip.videoUrl);
   const vimeoId = isVimeo ? getVimeoId(clip.videoUrl) : null;
 
-  // Listen for play/pause events from Vimeo player
   useEffect(() => {
     if (!isVimeo) return;
 
     const handleMessage = (event: MessageEvent) => {
-      // Only accept messages from Vimeo
       if (!event.origin.includes('vimeo.com')) return;
       try {
         const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        if (data.event === 'play') setIsPlaying(true);
-        if (data.event === 'pause') setIsPlaying(false);
-        if (data.event === 'ended') setIsPlaying(false);
+
+        // Player is loaded and ready to accept commands
+        if (data.event === 'ready') {
+          setPlayerReady(true);
+          return;
+        }
+
+        // Vimeo sends statechange events — NOT 'play' or 'pause'
+        if (data.event === 'statechange') {
+          const state = data.data?.state;
+          if (state === 'playing') setIsPlaying(true);
+          if (state === 'paused') setIsPlaying(false);
+          if (state === 'ended') setIsPlaying(false);
+        }
       } catch {
-        // ignore non-JSON messages
+        // ignore non-JSON messages from other sources
       }
     };
 
@@ -60,15 +72,17 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
     };
   }, [onClose]);
 
-  // Toggle play/pause via Vimeo postMessage API
-  const togglePlayPause = useCallback(() => {
-    if (!iframeRef.current) return;
-    const method = isPlaying ? 'pause' : 'play';
-    iframeRef.current.contentWindow?.postMessage(
+  const sendCommand = useCallback((method: string) => {
+    iframeRef.current?.contentWindow?.postMessage(
       JSON.stringify({ method }),
       'https://player.vimeo.com'
     );
-  }, [isPlaying]);
+  }, []);
+
+  const togglePlayPause = useCallback(() => {
+    if (!playerReady) return;
+    sendCommand(isPlaying ? 'pause' : 'play');
+  }, [isPlaying, playerReady, sendCommand]);
 
   return (
     <motion.div
@@ -97,14 +111,12 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
           <HiXMark size={20} />
         </button>
 
-        {/* Video player */}
         <div className="relative aspect-video bg-black">
           {isVimeo && vimeoId ? (
             <>
-              {/* Vimeo iframe — all native controls stripped */}
               <iframe
                 ref={iframeRef}
-                src={`https://player.vimeo.com/video/${vimeoId}?api=1&controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&player_id=0&app_id=58479`}
+                src={`https://player.vimeo.com/video/${vimeoId}?api=1&controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&player_id=${VIMEO_PLAYER_ID}&app_id=58479`}
                 className="absolute inset-0 w-full h-full"
                 style={{ pointerEvents: 'none' }}
                 allow="autoplay; fullscreen; picture-in-picture"
@@ -113,13 +125,13 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
                 title={clip.title}
               />
 
-              {/* Custom play/pause click layer */}
+              {/* Click layer — the only interaction surface */}
               <div
-                className="absolute inset-0 z-10 cursor-pointer flex items-center justify-center"
+                className="absolute inset-0 z-10 cursor-pointer"
                 onClick={togglePlayPause}
-                aria-label={isPlaying ? 'Pause video' : 'Play video'}
                 role="button"
                 tabIndex={0}
+                aria-label={isPlaying ? 'Pause video' : 'Play video'}
                 onKeyDown={(e) => {
                   if (e.key === ' ' || e.key === 'Enter') {
                     e.preventDefault();
@@ -127,19 +139,19 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
                   }
                 }}
               >
-                {/* Play button — visible when paused */}
-                <motion.div
-                  animate={{
-                    opacity: isPlaying ? 0 : 1,
-                    scale: isPlaying ? 0.8 : 1,
-                  }}
-                  transition={{ duration: 0.25 }}
-                  className="pointer-events-none"
-                >
-                  <div className="w-20 h-20 rounded-full bg-gold/90 flex items-center justify-center shadow-2xl shadow-gold/30">
-                    <HiPlay className="text-dark-900 text-4xl ml-1" />
-                  </div>
-                </motion.div>
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <motion.div
+                    animate={{
+                      opacity: isPlaying ? 0 : 1,
+                      scale: isPlaying ? 0.8 : 1,
+                    }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <div className="w-20 h-20 rounded-full bg-gold/90 flex items-center justify-center shadow-2xl shadow-gold/30">
+                      <HiPlay className="text-dark-900 text-4xl ml-1" />
+                    </div>
+                  </motion.div>
+                </div>
               </div>
             </>
           ) : (
