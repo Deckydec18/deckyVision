@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
 import { HiBars3, HiXMark } from 'react-icons/hi2';
 import siteConfig from '@/data/site-config';
 import { cn } from '@/lib/utils';
@@ -88,40 +87,36 @@ export default function Navbar() {
       </header>
 
       {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-dark-900/98 flex flex-col items-center justify-center"
-          >
-            <nav className="flex flex-col items-center gap-6">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ delay: i * 0.1, duration: 0.3 }}
-                >
-                  <Link
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className={cn(
-                      'font-display text-4xl tracking-wider transition-colors duration-300',
-                      pathname === link.href ? 'text-gold' : 'text-white hover:text-gold'
-                    )}
-                  >
-                    {link.label.toUpperCase()}
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
-          </motion.div>
+      <div
+        className={cn(
+          'fixed inset-0 z-40 bg-dark-900/98 flex flex-col items-center justify-center transition-all duration-300',
+          isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         )}
-      </AnimatePresence>
+      >
+        <nav className="flex flex-col items-center gap-6">
+          {navLinks.map((link, i) => (
+            <div
+              key={link.href}
+              className={cn(
+                'transition-all duration-300',
+                isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+              )}
+              style={{ transitionDelay: isOpen ? `${i * 100}ms` : '0ms' }}
+            >
+              <Link
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                  'font-display text-4xl tracking-wider transition-colors duration-300',
+                  pathname === link.href ? 'text-gold' : 'text-white hover:text-gold'
+                )}
+              >
+                {link.label.toUpperCase()}
+              </Link>
+            </div>
+          ))}
+        </nav>
+      </div>
     </>
   );
 }

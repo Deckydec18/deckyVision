@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef, useEffect, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -16,60 +15,60 @@ export default function ScrollReveal({
   children,
   direction = 'up',
   delay = 0,
-  duration = 0.6,
+  duration = 600,
   className = '',
   once = true,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once, margin: '-80px' });
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mediaQuery.matches);
-    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
-  }, []);
+    const el = ref.current;
+    if (!el) return;
 
-  const directionOffset = {
-    up: { x: 0, y: 40 },
-    down: { x: 0, y: -40 },
-    left: { x: 40, y: 0 },
-    right: { x: -40, y: 0 },
-    none: { x: 0, y: 0 },
+    // Check for reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          if (once) observer.unobserve(el);
+        } else if (!once) {
+          setIsVisible(false);
+        }
+      },
+      { threshold: 0.1, rootMargin: '-60px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [once]);
+
+  const directionStyles: Record<string, React.CSSProperties> = {
+    up: { transform: isVisible ? 'translateY(0)' : 'translateY(30px)' },
+    down: { transform: isVisible ? 'translateY(0)' : 'translateY(-30px)' },
+    left: { transform: isVisible ? 'translateX(0)' : 'translateX(30px)' },
+    right: { transform: isVisible ? 'translateX(0)' : 'translateX(-30px)' },
+    none: {},
   };
 
-  // If user prefers reduced motion, skip animations
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial={{
-        opacity: 0,
-        x: directionOffset[direction].x,
-        y: directionOffset[direction].y,
-      }}
-      animate={
-        isInView
-          ? { opacity: 1, x: 0, y: 0 }
-          : {
-              opacity: 0,
-              x: directionOffset[direction].x,
-              y: directionOffset[direction].y,
-            }
-      }
-      transition={{
-        duration,
-        delay,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      }}
       className={className}
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transition: `opacity ${duration}ms ease-out, transform ${duration}ms ease-out`,
+        transitionDelay: `${delay * 1000}ms`,
+        ...directionStyles[direction],
+      }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

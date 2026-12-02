@@ -1,115 +1,137 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { HiXMark, HiMapPin, HiPlay, HiPause } from 'react-icons/hi2';
-import { Clip } from '@/types';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { X } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import type { Clip } from '@/types';
 
 interface VideoModalProps {
-  clip: Clip;
+  clip: Clip | null;
   onClose: () => void;
 }
 
 function isVimeoUrl(url: string): boolean {
-  return url.includes('vimeo.com');
+  return url.includes('vimeo.com/video/');
 }
 
 function getVimeoId(url: string): string | null {
-  const match = url.match(/video\/(\d+)/);
+  const match = url.match(/vimeo\.com\/video\/(\d+)/);
   return match ? match[1] : null;
 }
 
+function getYouTubeId(url: string): string | null {
+  const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);
+  return match ? match[1] : null;
+}
+
+function isYouTubeUrl(url: string): boolean {
+  return url.includes('youtube.com/watch') || url.includes('youtu.be/');
+}
+
 export default function VideoModal({ clip, onClose }: VideoModalProps) {
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const playerRef = useRef<HTMLIFrameElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [showControls, setShowControls] = useState(true);
-  const isVimeo = isVimeoUrl(clip.videoUrl);
-  const vimeoId = isVimeo ? getVimeoId(clip.videoUrl) : null;
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    if (clip) {
+      setMounted(true);
+      setIsPlaying(false);
+      setShowControls(true);
+      
+      // Hide controls after 3 seconds
+      const timer = setTimeout(() => setShowControls(false), 3000);
+      
+      // Show controls on mouse move
+      const handleMouseMove = () => {
+        setShowControls(true);
+        clearTimeout(timer);
+        setTimeout(() => setShowControls(false), 3000);
+      };
+      
+      window.addEventListener('mousemove', handleMouseMove);
+      
+      return () => {
+        window.removeEventListener('mousemove', handleMouseMove);
+        clearTimeout(timer);
+      };
+    }
+  }, [clip]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    document.addEventListener('keydown', handleEscape);
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape);
-      document.body.style.overflow = '';
-    };
-  }, [onClose]);
-
-  // Hide controls after 3 seconds of inactivity
-  useEffect(() => {
-    if (!showControls) return;
     
-    const timer = setTimeout(() => {
-      setShowControls(false);
-    }, 3000);
+    if (clip) {
+      window.addEventListener('keydown', handleEscape);
+      document.body.style.overflow = 'hidden';
+      
+      return () => {
+        window.removeEventListener('keydown', handleEscape);
+        document.body.style.overflow = '';
+      };
+    }
+  }, [clip, onClose]);
 
-    return () => clearTimeout(timer);
-  }, [showControls]);
+  const handleClose = () => {
+    setMounted(false);
+    setTimeout(onClose, 300);
+  };
 
   const togglePlayPause = () => {
-    if (!playerRef.current || !vimeoId) return;
-    
-    // Send message to Vimeo player
-    const action = isPlaying ? 'pause' : 'play';
-    playerRef.current.contentWindow?.postMessage(
-      JSON.stringify({ method: action }),
-      '*'
-    );
     setIsPlaying(!isPlaying);
   };
 
-  const handleMouseMove = () => {
-    setShowControls(true);
-  };
+  if (!clip || typeof window === 'undefined') return null;
 
-  return (
-    <motion.div
-      ref={overlayRef}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm"
-      onClick={(e) => {
-        if (e.target === overlayRef.current) onClose();
-      }}
+  const vimeoId = getVimeoId(clip.videoUrl);
+  const youtubeId = getYouTubeId(clip.videoUrl);
+
+  const modalContent = (
+    <div
+      className={cn(
+        'fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm transition-opacity duration-300',
+        mounted ? 'opacity-100' : 'opacity-0 pointer-events-none'
+      )}
+      onClick={handleClose}
     >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-        className="relative w-full max-w-5xl bg-dark-700 rounded-lg overflow-hidden shadow-2xl"
-        onMouseMove={handleMouseMove}
+      <div
+        className={cn(
+          'relative w-full max-w-5xl mx-4 aspect-video bg-dark-900 rounded-lg overflow-hidden shadow-2xl transition-all duration-300',
+          mounted ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+        )}
+        onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
-          onClick={onClose}
-          className={`absolute top-4 right-4 z-20 p-2 rounded-full bg-black/50 text-white/80 hover:text-white hover:bg-black/70 transition-all duration-300 backdrop-blur-sm ${
+          onClick={handleClose}
+          className={cn(
+            'absolute top-4 right-4 z-10 p-2 rounded-full bg-black/50 text-white/80 hover:text-white hover:bg-black/70 transition-all duration-300',
             showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
-          aria-label="Close"
+          )}
+          aria-label="Close modal"
         >
-          <HiXMark size={20} />
+          <X size={24} />
         </button>
 
-        {/* Video player */}
-        <div 
-          className="relative aspect-video bg-black cursor-pointer"
-          onClick={togglePlayPause}
-        >
-          {isVimeo && vimeoId ? (
+        {/* Video container */}
+        <div className="relative w-full h-full">
+          {isVimeoUrl(clip.videoUrl) && vimeoId ? (
             <iframe
-              ref={playerRef}
-              src={`https://player.vimeo.com/video/${vimeoId}`}
-              className="absolute inset-0 w-full h-full pointer-events-none"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1&title=0&byline=0&portrait=0&api=1`}
+              className="absolute inset-0 w-full h-full"
+              allow="autoplay; fullscreen; picture-in-picture"
               allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
+              title={clip.title}
+            />
+          ) : isYouTubeUrl(clip.videoUrl) && youtubeId ? (
+            <iframe
+              src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+              className="absolute inset-0 w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
               title={clip.title}
             />
           ) : (
@@ -119,61 +141,49 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
               autoPlay={false}
               className="w-full h-full object-contain"
               poster={clip.thumbnail}
-              onClick={togglePlayPause}
             >
               Your browser does not support the video tag.
             </video>
           )}
 
-          {/* Custom play/pause overlay */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ 
-              opacity: showControls && !isPlaying ? 1 : 0,
-              scale: showControls && !isPlaying ? 1 : 0.8
-            }}
-            transition={{ duration: 0.2 }}
-            className="absolute inset-0 flex items-center justify-center pointer-events-none"
-          >
-            <div className="w-20 h-20 rounded-full bg-gold/90 flex items-center justify-center shadow-2xl shadow-gold/30">
-              <HiPlay className="text-dark-900 text-4xl ml-1" />
+          {/* Play/pause overlay for embedded videos */}
+          {(isVimeoUrl(clip.videoUrl) || isYouTubeUrl(clip.videoUrl)) && (
+            <div
+              className={cn(
+                'absolute inset-0 flex items-center justify-center transition-opacity duration-300',
+                showControls && !isPlaying ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              )}
+              onClick={togglePlayPause}
+            >
+              <button
+                className="p-6 rounded-full bg-black/50 text-white hover:bg-black/70 transition-all duration-300 backdrop-blur-sm"
+                aria-label={isPlaying ? 'Pause video' : 'Play video'}
+              >
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
             </div>
-          </motion.div>
-
-          {/* Pause indicator (shows briefly when pausing) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ 
-              opacity: showControls && isPlaying ? 1 : 0,
-              scale: showControls && isPlaying ? 1 : 0.8
-            }}
-            transition={{ duration: 0.2 }}
-            className="absolute inset-0 flex items-center justify-center pointer-events-none"
-          >
-            <div className="w-16 h-16 rounded-full bg-black/50 flex items-center justify-center backdrop-blur-sm">
-              <HiPause className="text-white text-3xl" />
-            </div>
-          </motion.div>
+          )}
         </div>
 
         {/* Clip info */}
-        <div className={`p-6 space-y-3 transition-opacity duration-300 ${showControls ? 'opacity-100' : 'opacity-0'}`}>
-          <h2 className="text-white font-display text-2xl tracking-wider">
-            {clip.title}
-          </h2>
-          <p className="text-white/70 text-sm leading-relaxed">
-            {clip.description}
-          </p>
-          <div className="flex items-center gap-4 pt-1">
+        {clip.title && (
+          <div className={cn(
+            'absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent transition-opacity duration-300',
+            showControls ? 'opacity-100' : 'opacity-0'
+          )}>
+            <h3 className="text-white font-display text-xl tracking-wider">
+              {clip.title}
+            </h3>
             {clip.location && (
-              <span className="flex items-center gap-1.5 text-white/60 text-xs">
-                <HiMapPin size={14} className="text-gold" />
-                {clip.location}
-              </span>
+              <p className="text-white/70 text-sm mt-1">{clip.location}</p>
             )}
           </div>
-        </div>
-      </motion.div>
-    </motion.div>
+        )}
+      </div>
+    </div>
   );
+
+  return createPortal(modalContent, document.body);
 }
