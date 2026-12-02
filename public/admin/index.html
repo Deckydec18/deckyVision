@@ -5,7 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>Content Manager</title>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  
+  <!-- Decap CMS - Using specific stable version -->
+  <script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
+  
+  <!-- Error handling -->
+  <script>
+    window.addEventListener('error', function(event) {
+      console.error('CMS Error:', event.error);
+      document.body.innerHTML = `
+        <div style="padding: 40px; font-family: system-ui; max-width: 600px; margin: 0 auto;">
+          <h1 style="color: #c8a45a;">CMS Error</h1>
+          <p>There was an error loading the CMS. Please try:</p>
+          <ul>
+            <li>Refreshing the page</li>
+            <li>Clearing your browser cache</li>
+            <li>Checking your browser console for details</li>
+          </ul>
+          <p><strong>Error:</strong> ${event.message}</p>
+          <p><a href="/admin/">Try Again</a></p>
+        </div>
+      `;
+    });
+  </script>
 </head>
 <body>
 </body>
