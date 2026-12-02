@@ -8,4 +8,4 @@
 [[headers]]
   for = "/admin/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self' https://unpkg.com https://api.netlify.com https://github.com https://api.github.com; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.netlify.com https://api.github.com https://github.com https://raw.githubusercontent.com; img-src 'self' data: blob: https:; font-src 'self' data:; frame-src 'self' https://api.netlify.com;"
+    Content-Security-Policy = "default-src 'self' https:; script-src 'self' 'unsafe-eval' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; connect-src 'self' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; frame-src 'self' https:;"
