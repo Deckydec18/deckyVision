@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import GalleryGrid from '@/components/GalleryGrid';
 import ScrollReveal from '@/components/ScrollReveal';
-import galleries from '@/data/galleries';
+import galleries from '@/data';
 
 export const metadata: Metadata = {
   title: 'Gallery',

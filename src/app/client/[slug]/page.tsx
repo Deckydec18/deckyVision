@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import ClientAccess from '@/components/ClientAccess';
-import clientGalleries from '@/data/client-galleries';
+import clientGalleries from '@/data/client-index';
 
 interface PageProps {
   params: { slug: string };

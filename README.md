@@ -15,6 +15,19 @@ A cinematic portfolio website for an aspiring drone photographer building experi
 - 🎨 **Premium Design** — Dark cinematic theme with gold accents
 - ⚡ **Fast Performance** — Static generation, optimized fonts, lazy loading
 - 📧 **Working Contact Form** — Opens email client with pre-filled message
+- 📝 **Visual CMS** — Manage galleries and clients through Decap CMS (no coding required)
+
+## 📝 Content Management
+
+This site includes **Decap CMS** for easy content management:
+
+- **Admin URL**: `https://deckyvision.co.uk/admin/`
+- **Manage galleries**: Add/edit public galleries and video clips
+- **Manage clients**: Create private client galleries with optional passwords
+- **Upload images**: Thumbnails are automatically saved to your repository
+- **No coding required**: Visual editor for all content
+
+See [ADMIN.md](./ADMIN.md) for detailed setup instructions.
 
 ## 🚀 Quick Start
 

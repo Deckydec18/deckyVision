@@ -1,0 +1,63 @@
+backend:
+  name: github
+  repo: Deckydec18/deckyVision
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+media_folder: "public/images/thumbnails"
+public_folder: "/images/thumbnails"
+
+collections:
+  - name: "galleries"
+    label: "Public Galleries"
+    folder: "src/data/galleries"
+    create: true
+    format: "json"
+    identifier_field: "id"
+    fields:
+      - { label: "ID", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "Use lowercase letters, numbers, and hyphens only"] }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Cover Image", name: "coverImage", widget: "image" }
+      - { label: "Category", name: "category", widget: "select", options: ["landscape", "urban", "commercial"] }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - label: "Clips"
+        name: "clips"
+        widget: "list"
+        fields:
+          - { label: "ID", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "Use lowercase letters, numbers, and hyphens only"] }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Video URL", name: "videoUrl", widget: "string", hint: "Paste Vimeo player URL (e.g., https://player.vimeo.com/video/123456789)" }
+          - { label: "Thumbnail", name: "thumbnail", widget: "image" }
+          - { label: "Duration", name: "duration", widget: "string", default: "—" }
+          - { label: "Location", name: "location", widget: "string" }
+
+  - name: "client-galleries"
+    label: "Client Galleries"
+    folder: "src/data/client-galleries"
+    create: true
+    format: "json"
+    identifier_field: "id"
+    fields:
+      - { label: "ID", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "Use lowercase letters, numbers, and hyphens only"] }
+      - { label: "Slug", name: "slug", widget: "string", pattern: ["^[a-z0-9-]+$", "URL-friendly identifier"], hint: "This will be the URL: /client/YOUR-SLUG" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Client Name", name: "clientName", widget: "string" }
+      - { label: "Password (Optional)", name: "password", widget: "string", required: false, hint: "Leave empty for open access (link-only)" }
+      - { label: "Shoot Date", name: "shootDate", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Cover Image", name: "coverImage", widget: "image" }
+      - label: "Clips"
+        name: "clips"
+        widget: "list"
+        fields:
+          - { label: "ID", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "Use lowercase letters, numbers, and hyphens only"] }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Video URL", name: "videoUrl", widget: "string", hint: "Paste Vimeo player URL (e.g., https://player.vimeo.com/video/123456789)" }
+          - { label: "Thumbnail", name: "thumbnail", widget: "image" }
+          - { label: "Duration", name: "duration", widget: "string", default: "—" }
+          - { label: "Location", name: "location", widget: "string" }

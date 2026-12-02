@@ -1,0 +1,29 @@
+{
+  "id": "practice-projects",
+  "title": "Practice Projects",
+  "description": "Smaller projects I've taken on to build experience — helping friends, local businesses, and experimenting with different styles.",
+  "coverImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&auto=format&fit=crop",
+  "category": "commercial",
+  "featured": true,
+  "date": "2024-08-05",
+  "clips": [
+    {
+      "id": "commercial-1",
+      "title": "Local Property Flyover",
+      "description": "A practice run for a friend's property listing — learning how to frame a house and its surroundings from the air.",
+      "videoUrl": "/videos/sample-10.mp4",
+      "thumbnail": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&auto=format&fit=crop",
+      "duration": "2:00",
+      "location": "Ayrshire, Scotland"
+    },
+    {
+      "id": "commercial-2",
+      "title": "Outdoor Event Coverage",
+      "description": "Filming a small outdoor gathering — my first time trying to capture people and activity from above in real time.",
+      "videoUrl": "/videos/sample-11.mp4",
+      "thumbnail": "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&auto=format&fit=crop",
+      "duration": "1:45",
+      "location": "Glasgow, Scotland"
+    }
+  ]
+}

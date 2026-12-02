@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { HiLockClosed, HiArrowRight } from 'react-icons/hi2';
 import ScrollReveal from '@/components/ScrollReveal';
-import clientGalleries from '@/data/client-galleries';
+import clientGalleries from '@/data/client-index';
 
 export default function ClientPage() {
   const [accessCode, setAccessCode] = useState('');

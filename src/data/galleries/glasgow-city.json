@@ -1,0 +1,38 @@
+{
+  "id": "glasgow-city",
+  "title": "Glasgow from Above",
+  "description": "Exploring my home city from the sky — learning to capture urban environments and practicing smooth cinematic movements over familiar landmarks.",
+  "coverImage": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800&auto=format&fit=crop",
+  "category": "urban",
+  "featured": true,
+  "date": "2024-10-22",
+  "clips": [
+    {
+      "id": "urban-1",
+      "title": "Clyde Arc at Sunset",
+      "description": "The Finnieston Crane and the Clyde waterfront bathed in evening light. Practicing slow reveal shots.",
+      "videoUrl": "/videos/sample-4.mp4",
+      "thumbnail": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=600&auto=format&fit=crop",
+      "duration": "1:32",
+      "location": "Glasgow, Scotland"
+    },
+    {
+      "id": "urban-2",
+      "title": "Kelvingrove Park Flyover",
+      "description": "A gentle orbit over the park and museum — working on keeping the drone steady in gusty Scottish wind.",
+      "videoUrl": "/videos/sample-5.mp4",
+      "thumbnail": "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=600&auto=format&fit=crop",
+      "duration": "0:48",
+      "location": "Kelvingrove, Glasgow"
+    },
+    {
+      "id": "urban-3",
+      "title": "Buchanan Street Aerial",
+      "description": "Looking down Glasgow's famous shopping street from above — an exercise in framing and leading lines.",
+      "videoUrl": "/videos/sample-6.mp4",
+      "thumbnail": "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=600&auto=format&fit=crop",
+      "duration": "1:05",
+      "location": "Buchanan Street, Glasgow"
+    }
+  ]
+}
