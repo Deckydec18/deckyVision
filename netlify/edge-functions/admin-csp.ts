@@ -1,4 +1,4 @@
-export default async (request: Request, context) => {
+export default async (request: Request, context: { next: () => Promise<Response> }) => {
   const response = await context.next();
 
   response.headers.set(
