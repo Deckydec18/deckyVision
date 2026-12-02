@@ -1,4 +1,6 @@
-export default async (request: Request, context) => {
+type EdgeContext = { next: () => Promise<Response> };
+
+export default async (_request: Request, context: EdgeContext) => {
   const response = await context.next();
 
   response.headers.set(
