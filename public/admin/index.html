@@ -6,30 +6,24 @@
   <meta name="robots" content="noindex" />
   <title>Content Manager</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  
-  <!-- Decap CMS - Using specific stable version -->
-  <script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
-  
-  <!-- Error handling -->
-  <script>
-    window.addEventListener('error', function(event) {
-      console.error('CMS Error:', event.error);
-      document.body.innerHTML = `
-        <div style="padding: 40px; font-family: system-ui; max-width: 600px; margin: 0 auto;">
-          <h1 style="color: #c8a45a;">CMS Error</h1>
-          <p>There was an error loading the CMS. Please try:</p>
-          <ul>
-            <li>Refreshing the page</li>
-            <li>Clearing your browser cache</li>
-            <li>Checking your browser console for details</li>
-          </ul>
-          <p><strong>Error:</strong> ${event.message}</p>
-          <p><a href="/admin/">Try Again</a></p>
-        </div>
-      `;
-    });
-  </script>
 </head>
 <body>
+  <script>
+    // Only show a fallback message if the CMS script itself fails to load.
+    // (A global error listener would wipe the working CMS on harmless runtime errors.)
+    function showCmsLoadError(reason) {
+      document.body.innerHTML =
+        '<div style="padding:40px;font-family:system-ui;max-width:600px;margin:0 auto;">' +
+        '<h1 style="color:#c8a45a;">CMS failed to load</h1>' +
+        '<p>' + reason + '</p>' +
+        '<p>Try refreshing the page, disabling ad/script blockers, or checking the browser console.</p>' +
+        '<p><a href="/admin/">Try again</a></p></div>';
+    }
+  </script>
+  <!-- Decap CMS (v3) -->
+  <script
+    src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"
+    onerror="showCmsLoadError('The Decap CMS script could not be downloaded.')"
+  ></script>
 </body>
 </html>
