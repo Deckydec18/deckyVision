@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { HiXMark, HiMapPin, HiClock } from 'react-icons/hi2';
+import { HiXMark, HiMapPin, HiClock, HiPlay } from 'react-icons/hi2';
 import { Clip } from '@/types';
 
 interface VideoModalProps {
@@ -21,8 +21,31 @@ function getVimeoId(url: string): string | null {
 
 export default function VideoModal({ clip, onClose }: VideoModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
   const isVimeo = isVimeoUrl(clip.videoUrl);
   const vimeoId = isVimeo ? getVimeoId(clip.videoUrl) : null;
+
+  // Listen for play/pause events from Vimeo player
+  useEffect(() => {
+    if (!isVimeo) return;
+
+    const handleMessage = (event: MessageEvent) => {
+      // Only accept messages from Vimeo
+      if (!event.origin.includes('vimeo.com')) return;
+      try {
+        const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        if (data.event === 'play') setIsPlaying(true);
+        if (data.event === 'pause') setIsPlaying(false);
+        if (data.event === 'ended') setIsPlaying(false);
+      } catch {
+        // ignore non-JSON messages
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [isVimeo]);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -36,6 +59,16 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
       document.body.style.overflow = '';
     };
   }, [onClose]);
+
+  // Toggle play/pause via Vimeo postMessage API
+  const togglePlayPause = useCallback(() => {
+    if (!iframeRef.current) return;
+    const method = isPlaying ? 'pause' : 'play';
+    iframeRef.current.contentWindow?.postMessage(
+      JSON.stringify({ method }),
+      'https://player.vimeo.com'
+    );
+  }, [isPlaying]);
 
   return (
     <motion.div
@@ -67,14 +100,48 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
         {/* Video player */}
         <div className="relative aspect-video bg-black">
           {isVimeo && vimeoId ? (
-            <iframe
-              src={`https://player.vimeo.com/video/${vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479`}
-              className="absolute inset-0 w-full h-full"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-              title={clip.title}
-            />
+            <>
+              {/* Vimeo iframe — all native controls stripped */}
+              <iframe
+                ref={iframeRef}
+                src={`https://player.vimeo.com/video/${vimeoId}?api=1&controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&player_id=0&app_id=58479`}
+                className="absolute inset-0 w-full h-full"
+                style={{ pointerEvents: 'none' }}
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                title={clip.title}
+              />
+
+              {/* Custom play/pause click layer */}
+              <div
+                className="absolute inset-0 z-10 cursor-pointer flex items-center justify-center"
+                onClick={togglePlayPause}
+                aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    togglePlayPause();
+                  }
+                }}
+              >
+                {/* Play button — visible when paused */}
+                <motion.div
+                  animate={{
+                    opacity: isPlaying ? 0 : 1,
+                    scale: isPlaying ? 0.8 : 1,
+                  }}
+                  transition={{ duration: 0.25 }}
+                  className="pointer-events-none"
+                >
+                  <div className="w-20 h-20 rounded-full bg-gold/90 flex items-center justify-center shadow-2xl shadow-gold/30">
+                    <HiPlay className="text-dark-900 text-4xl ml-1" />
+                  </div>
+                </motion.div>
+              </div>
+            </>
           ) : (
             <video
               src={clip.videoUrl}
