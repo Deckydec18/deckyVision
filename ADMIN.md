@@ -25,7 +25,7 @@ Visit: **https://deckyvision.co.uk/admin/**
 1. **Login with GitHub** - Use your GitHub account to authenticate
 2. **Edit Content** - Use the visual editor to add/modify galleries
 3. **Save** - Changes create a commit in your repository
-4. **Deploy** - Netlify automatically rebuilds the site
+4. **Deploy** - GitHub Actions rebuilds the site and publishes it to GitHub Pages
 
 ## Adding a New Client
 
@@ -72,12 +72,23 @@ You can get this from the Vimeo share/embed options.
 - **Config**: `/public/admin/config.yml`
 - **Data Storage**: `/src/data/galleries/*.json` and `/src/data/client-galleries/*.json`
 - **Backend**: GitHub (content stored in your repository)
-- **Auth**: GitHub OAuth via Netlify (OAuth provider installed on the Netlify site)
+- **Auth**: GitHub OAuth via Netlify's OAuth service — **see the warning below**
 
 ## First-Time Setup
 
-The CMS logs in with **GitHub**, using Netlify's OAuth service. That needs a
-GitHub OAuth App to be connected to this Netlify site (one-time setup):
+> **⚠️ Admin login is currently broken on GitHub Pages.**
+>
+> This site was migrated back from Netlify to GitHub Pages. Decap's GitHub
+> backend can only authenticate through an external OAuth service, and the
+> config in `public/admin/config.yml` still points at Netlify's
+> (`base_url: https://api.netlify.com`), which only issues tokens for sites
+> hosted on Netlify. Public site pages work fine; `/admin/` login does not.
+> A replacement auth option must be chosen and configured before the CMS is
+> usable again. The steps below describe the previous Netlify setup and are
+> kept for reference only.
+
+The CMS logged in with **GitHub**, using Netlify's OAuth service. That needed a
+GitHub OAuth App to be connected to the Netlify site (one-time setup):
 
 1. **Create a GitHub OAuth App**
    - On GitHub go to **Settings → Developer settings → OAuth Apps → New OAuth App**
