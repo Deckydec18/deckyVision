@@ -38,6 +38,7 @@ collections:
           - { label: "Thumbnail", name: "thumbnail", widget: "image" }
           - { label: "Duration", name: "duration", widget: "string", default: "—" }
           - { label: "Location", name: "location", widget: "string" }
+          - { label: "Download URL (Optional)", name: "downloadUrl", widget: "string", required: false, hint: "Direct link to the master file clients can save (…/clip.mp4 or a ZIP). Leave empty to hide the download button." }
 
   - name: "client-galleries"
     label: "Client Galleries"
@@ -55,6 +56,7 @@ collections:
       - { label: "Password (Optional)", name: "password", widget: "string", required: false, hint: "Leave empty for open access (link-only)" }
       - { label: "Shoot Date", name: "shootDate", widget: "datetime", date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
       - { label: "Cover Image", name: "coverImage", widget: "image" }
+      - { label: "Download All URL (Optional)", name: "downloadAllUrl", widget: "string", required: false, hint: "Single ZIP with every clip — used by the Download all button. Leave empty to start each clip download separately." }
       - label: "Clips"
         name: "clips"
         widget: "list"
@@ -66,3 +68,4 @@ collections:
           - { label: "Thumbnail", name: "thumbnail", widget: "image" }
           - { label: "Duration", name: "duration", widget: "string", default: "—" }
           - { label: "Location", name: "location", widget: "string" }
+          - { label: "Download URL (Optional)", name: "downloadUrl", widget: "string", required: false, hint: "Direct link to the master file clients can save (…/clip.mp4 or a ZIP). Leave empty to hide the download button." }

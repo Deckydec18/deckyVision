@@ -18,6 +18,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const menuId = 'mobile-menu';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,6 +27,29 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const query = window.matchMedia('(min-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setIsOpen(false);
+    };
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -78,22 +102,34 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden relative z-10 p-2 text-white hover:text-gold transition-colors"
-            aria-label="Toggle menu"
+            className="md:hidden relative z-10 p-2 text-white hover:text-gold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-controls={menuId}
           >
             {isOpen ? <HiXMark size={24} /> : <HiBars3 size={24} />}
           </button>
         </nav>
       </header>
 
-      {/* Mobile Menu Overlay */}
       <div
+        id={menuId}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        aria-hidden={!isOpen}
         className={cn(
-          'fixed inset-0 z-40 bg-dark-900/98 flex flex-col items-center justify-center transition-all duration-300',
+          'fixed inset-0 z-40 flex flex-col items-center justify-center',
+          'bg-dark-950/95 backdrop-blur-2xl md:hidden',
+          'transition-all duration-300',
           isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         )}
       >
-        <nav className="flex flex-col items-center gap-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-gold/[0.06] via-transparent to-dark-950"
+        />
+        <nav className="relative flex flex-col items-center gap-6 px-6 py-24">
           {navLinks.map((link, i) => (
             <div
               key={link.href}
@@ -108,6 +144,7 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className={cn(
                   'font-display text-4xl tracking-wider transition-colors duration-300',
+                  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold',
                   pathname === link.href ? 'text-gold' : 'text-white hover:text-gold'
                 )}
               >
@@ -116,6 +153,15 @@ export default function Navbar() {
             </div>
           ))}
         </nav>
+        <div className="relative mt-10 px-6 text-center">
+          <a
+            href={`mailto:${siteConfig.email}`}
+            onClick={() => setIsOpen(false)}
+            className="text-xs tracking-wider text-white/45 hover:text-gold transition-colors"
+          >
+            {siteConfig.email}
+          </a>
+        </div>
       </div>
     </>
   );

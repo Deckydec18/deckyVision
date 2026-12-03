@@ -258,7 +258,52 @@
   display: none;
 }
 
-/* Video container aspect ratio */
+/* ===== Video player volume slider ===== */
+.player-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+.player-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--gold);
+  border: none;
+  transition: transform 0.15s ease;
+}
+
+.player-volume:hover::-webkit-slider-thumb,
+.player-volume:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+.player-volume::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--gold);
+  border: none;
+}
+
+.player-volume::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.player-volume:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
 .video-container {
   position: relative;
   aspect-ratio: 16 / 9;

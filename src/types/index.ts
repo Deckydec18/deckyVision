@@ -6,6 +6,8 @@ export interface Clip {
   thumbnail: string;
   duration: string;
   location: string;
+  downloadUrl?: string;
+  downloadFilename?: string;
 }
 
 export interface Gallery {
@@ -28,6 +30,7 @@ export interface ClientGallery {
   password?: string;
   shootDate: string;
   coverImage: string;
+  downloadAllUrl?: string;
   clips: Clip[];
 }
 
