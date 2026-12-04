@@ -1,11 +1,16 @@
+import fs from 'fs';
+import path from 'path';
 import { ClientGallery } from '@/types';
 
-import saraOmrani from './client-galleries/sara-omrani.json';
-import carerCenter from './client-galleries/carer-center.json';
+const clientGalleriesDir = path.join(process.cwd(), 'src', 'data', 'client-galleries');
 
-const clientGalleries: ClientGallery[] = [
-  saraOmrani,
-  carerCenter,
-];
+function loadClientGalleries(): ClientGallery[] {
+  const files = fs.readdirSync(clientGalleriesDir).filter((f: string) => f.endsWith('.json'));
+  return files.map((file: string) => {
+    const content = fs.readFileSync(path.join(clientGalleriesDir, file), 'utf-8');
+    return JSON.parse(content) as ClientGallery;
+  });
+}
 
+const clientGalleries: ClientGallery[] = loadClientGalleries();
 export default clientGalleries;
