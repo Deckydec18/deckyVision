@@ -1,0 +1,20 @@
+{
+  "id": "carer-center",
+  "slug": "carer-center",
+  "title": "Carer Center - private gallery",
+  "description": "Your exclusive aerial session footage. Click any clip to view.",
+  "clientName": "Carer Center",
+  "shootDate": "2026-09-13",
+  "coverImage": "/images/uploads/millport.jpg",
+  "clips": [
+    {
+      "duration": "1:06",
+      "id": "carer-video-1",
+      "title": "Millport Aerial session",
+      "description": "Your private aerial session footage.",
+      "videoUrl": "https://player.vimeo.com/video/1252618218",
+      "thumbnail": "/images/uploads/millport.jpg",
+      "location": "Isle of Cumbrae, Scotland"
+    }
+  ]
+}
