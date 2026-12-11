@@ -8,7 +8,9 @@ A cinematic portfolio website for an aspiring drone photographer building experi
 
 - 🎬 **Cinematic Hero** — Full-screen video background with elegant animations
 - 📸 **Gallery System** — Organized galleries with category filtering and lightbox viewer
+- 🎛️ **Custom Video Player** — Seek bar with buffered range, ±10s skip, volume, fullscreen, keyboard shortcuts
 - 🔒 **Private Client Galleries** — Password-protected galleries for private sessions
+- ⬇️ **Client Downloads** — Per-clip download buttons plus "Download all" (ZIP or staggered)
 - 📱 **Fully Responsive** — Optimized for all devices
 - ♿ **Accessible** — Keyboard navigation, reduced motion support, WCAG AA contrast
 - 🚀 **Static Export** — Deploys to GitHub Pages with zero server costs
@@ -90,9 +92,12 @@ node scripts/upload.mjs \
 
 ### Method 2: Manual
 
-1. Place your video file in `public/videos/`
-2. Edit `src/data/galleries.ts` to add a new clip entry
-3. Add the clip to the appropriate gallery's `clips` array
+1. Place your video file in `public/videos/` (or host it — see [VIDEO-HOSTING.md](./VIDEO-HOSTING.md))
+2. Edit `src/data/galleries/<gallery-id>.json` to add a new clip entry
+3. Add the clip to that gallery's `clips` array
+
+> ⚠️ `scripts/upload.mjs` still targets the old `src/data/galleries.ts` layout and no
+> longer matches the JSON data files — use the CMS or edit the JSON directly for now.
 
 ### Hero Video
 
@@ -102,12 +107,54 @@ Replace `public/videos/hero-reel.mp4` with your best drone footage (15-30 second
 
 Create password-protected galleries for clients:
 
-1. Edit `src/data/client-galleries.ts`
-2. Add a new gallery with a unique `slug` and `password`
+1. Create `src/data/client-galleries/<slug>.json` and list it in `src/data/client-index.ts`
+2. Give the gallery a unique `slug` and (optionally) a `password`
 3. Share the link: `yoursite.com/client/{slug}`
 4. Client enters the password to access their gallery
 
 Demo: Visit `/client/demo-session-2024` with password `demo2024`
+
+> The password is checked in the browser and ships in the static bundle — a speed bump,
+> not a lock. See [VIDEO-HOSTING.md](./VIDEO-HOSTING.md) for private delivery options.
+
+## ⬇️ Client Downloads
+
+Add a `downloadUrl` to any clip and the download buttons appear automatically:
+
+- **Per clip** — icon on the gallery card (always visible on touch, on hover with a
+  mouse) and inside the player.
+- **Per gallery** — *Download all* in the gallery header. It uses `downloadAllUrl`
+  (a ZIP) when set, otherwise starts each clip's `downloadUrl` one after another.
+
+```jsonc
+{
+  "slug": "sara-omrani",
+  "downloadAllUrl": "https://cdn.example.com/sara/sara-all.zip",
+  "clips": [
+    {
+      "videoUrl": "https://cdn.example.com/sara/aerial-session.mp4",
+      "downloadUrl": "https://cdn.example.com/sara/aerial-session.mp4",
+      "downloadFilename": "Sara-Omrani-Aerial-Session.mp4"
+    }
+  ]
+}
+```
+
+Cross-origin files only *save* when the host sends `Content-Disposition: attachment`;
+otherwise the browser opens them in a tab. Same-origin files (`/videos/x.mp4`) always
+save in place. Details and hosting options: [VIDEO-HOSTING.md](./VIDEO-HOSTING.md).
+
+## 🎛️ Video Player
+
+Vimeo clips play through a custom control bar (Vimeo's own chrome is disabled):
+
+- Drag or click the seek bar; buffered range is shown in grey
+- Play/pause, ±10 s skip, volume + mute, fullscreen
+- Keyboard: `Space`/`K` play-pause, `←`/`→` skip 5 s, `↑`/`↓` volume, `M` mute,
+  `F` fullscreen, `Home`/`End` jump, `Esc` close
+- Controls fade out during playback and return on any movement
+
+Non-Vimeo `videoUrl`s use the browser's native `<video controls>` player.
 
 ## 🌐 Deploying to GitHub Pages
 
@@ -160,8 +207,8 @@ Fonts are loaded via `next/font` for optimal performance (zero layout shift).
 
 ### Content
 
-- **Galleries**: `src/data/galleries.ts`
-- **Client galleries**: `src/data/client-galleries.ts`
+- **Galleries**: `src/data/galleries/*.json` (registered in `src/data/index.ts`)
+- **Client galleries**: `src/data/client-galleries/*.json` (registered in `src/data/client-index.ts`)
 - **Site info**: `src/data/site-config.ts`
 
 ## 📧 Contact Form

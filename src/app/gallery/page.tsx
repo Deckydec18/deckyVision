@@ -15,17 +15,14 @@ export default function GalleryPage() {
         {/* Header */}
         <ScrollReveal>
           <div className="space-y-4">
-            <span className="text-gold text-xs font-medium tracking-[0.3em] uppercase">
-              Portfolio
-            </span>
-            <h1 className="font-display text-4xl md:text-6xl text-white tracking-wider">
+            <span className="kicker">Portfolio</span>
+            <h1 className="font-display text-4xl md:text-6xl text-white tracking-wide">
               THE GALLERY
             </h1>
             <p className="text-white/70 text-base max-w-2xl leading-relaxed">
               A curated collection of aerial cinematography — from sweeping landscapes and towering
               mountains to vibrant cityscapes and commercial projects.
             </p>
-            <div className="accent-line" />
           </div>
         </ScrollReveal>
 

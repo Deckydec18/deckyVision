@@ -15,7 +15,7 @@ export default function ScrollReveal({
   children,
   direction = 'up',
   delay = 0,
-  duration = 600,
+  duration = 400,
   className = '',
   once = true,
 }: ScrollRevealProps) {
@@ -50,10 +50,10 @@ export default function ScrollReveal({
   }, [once]);
 
   const directionStyles: Record<string, React.CSSProperties> = {
-    up: { transform: isVisible ? 'translateY(0)' : 'translateY(30px)' },
-    down: { transform: isVisible ? 'translateY(0)' : 'translateY(-30px)' },
-    left: { transform: isVisible ? 'translateX(0)' : 'translateX(30px)' },
-    right: { transform: isVisible ? 'translateX(0)' : 'translateX(-30px)' },
+    up: { transform: isVisible ? 'translateY(0)' : 'translateY(16px)' },
+    down: { transform: isVisible ? 'translateY(0)' : 'translateY(-16px)' },
+    left: { transform: isVisible ? 'translateX(0)' : 'translateX(16px)' },
+    right: { transform: isVisible ? 'translateX(0)' : 'translateX(-16px)' },
     none: {},
   };
 

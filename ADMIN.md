@@ -18,6 +18,7 @@ Visit: **https://deckyvision.co.uk/admin/**
 - Create private client galleries
 - Set optional passwords (leave empty for link-only access)
 - Manage client video content
+- Add download links per clip, or one ZIP for the whole gallery
 - Control access via unique URLs
 
 ## Workflow
@@ -39,7 +40,9 @@ Visit: **https://deckyvision.co.uk/admin/**
    - **Shoot Date**: When the session took place
    - **Cover Image**: Upload a thumbnail
 4. Add video clips with Vimeo URLs
-5. Click **Publish**
+5. (Optional) Add **Download All URL** — a ZIP with every clip — and a **Download URL**
+   per clip so the client gets download buttons
+6. Click **Publish**
 
 ## Adding a New Public Gallery
 
@@ -65,6 +68,28 @@ https://player.vimeo.com/video/VIDEO_ID
 ```
 
 You can get this from the Vimeo share/embed options.
+
+Any other URL (an MP4/MOV on your own storage, for example) plays in the browser's
+native player instead. See [VIDEO-HOSTING.md](../VIDEO-HOSTING.md) for where to host
+large client libraries once Vimeo's 5 GB cap bites.
+
+## Download Links
+
+Two optional fields drive the download buttons — leave them empty and no button shows:
+
+| Field | Where | Effect |
+| --- | --- | --- |
+| **Download URL** | each clip | Download icon on the card and in the player |
+| **Download All URL** | client gallery | One-click ZIP for the whole gallery; without it, *Download all* starts each clip in turn |
+
+Notes:
+
+- Use a **direct file link** (`…/clip.mp4`, `…/gallery.zip`) for a real save. Your host
+  must send `Content-Disposition: attachment`, otherwise the browser plays the file in a
+  new tab instead of downloading it.
+- A page link (Vimeo, Drive, Dropbox) also works — it simply opens in a new tab.
+- Gallery passwords are checked in the browser, so download URLs are only as private as
+  the files themselves. Use expiring/signed links for sensitive client footage.
 
 ## Technical Details
 

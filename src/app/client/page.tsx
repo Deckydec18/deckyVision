@@ -18,15 +18,13 @@ export default function ClientPage() {
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gold/10 border border-gold/20">
               <HiLockClosed className="text-gold text-2xl" />
             </div>
-            <h1 className="font-display text-4xl md:text-6xl text-white tracking-wider">
-              CLIENT<br />
-              <span className="text-gradient-gold">PORTAL</span>
+            <h1 className="font-display text-4xl md:text-6xl text-white tracking-wide">
+              CLIENT <span className="text-gold">PORTAL</span>
             </h1>
             <p className="text-white/70 text-base max-w-lg mx-auto leading-relaxed">
               Access your private gallery using the unique link or access code provided to you.
               View, enjoy, and download your exclusive aerial content.
             </p>
-            <div className="accent-line mx-auto" />
           </div>
         </ScrollReveal>
 
@@ -48,7 +46,7 @@ export default function ClientPage() {
                   value={accessCode}
                   onChange={(e) => setAccessCode(e.target.value.trimStart().replace(/\s+/g, '-').replace(/[^a-z0-9-]/gi, ''))}
                   placeholder="session-name"
-                  className="w-full pl-16 pr-4 py-3.5 bg-dark-700 border border-white/10 rounded-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-gold/50 transition-all text-sm"
+                  className="w-full pl-16 pr-4 py-3.5 bg-dark-700 border border-white/10 rounded text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-gold/50 transition-all text-sm"
                 />
               </div>
               <Link
@@ -87,12 +85,12 @@ export default function ClientPage() {
               ].map((item, i) => (
                 <motion.div
                   key={item.step}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 + i * 0.1 }}
+                  transition={{ delay: 0.15 + i * 0.05, duration: 0.4 }}
                   className="p-6 rounded-lg bg-dark-600/30 border border-white/5 text-center space-y-3"
                 >
-                  <span className="font-display text-3xl text-gradient-gold">{item.step}</span>
+                  <span className="font-display text-3xl text-gold">{item.step}</span>
                   <h3 className="text-white font-semibold text-sm">{item.title}</h3>
                   <p className="text-white/65 text-xs leading-relaxed">{item.description}</p>
                 </motion.div>

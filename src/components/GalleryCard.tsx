@@ -27,9 +27,9 @@ export default function GalleryCard({ clip, galleryId, onPlay, index = 0 }: Gall
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1, duration: 0.5 }}
+      transition={{ delay: index * 0.05, duration: 0.35 }}
       className="group relative rounded-lg overflow-hidden bg-dark-600 card-hover cursor-pointer"
       onClick={handleClick}
       onKeyDown={handleKeyDown}
@@ -45,7 +45,7 @@ export default function GalleryCard({ clip, galleryId, onPlay, index = 0 }: Gall
           alt={clip.title}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className={`object-cover transition-all duration-700 group-hover:scale-110 ${
+          className={`object-cover transition-all duration-500 group-hover:scale-105 ${
             imageLoaded ? 'opacity-100' : 'opacity-0'
           }`}
           onLoad={() => setImageLoaded(true)}
@@ -53,8 +53,8 @@ export default function GalleryCard({ clip, galleryId, onPlay, index = 0 }: Gall
         />
 
         {/* Play overlay */}
-        <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/40 transition-all duration-500">
-          <div className="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-500 shadow-lg shadow-gold/20">
+        <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/40 transition-all duration-300">
+          <div className="w-14 h-14 rounded-full bg-gold/90 flex items-center justify-center opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 transition-all duration-300">
             <HiPlay className="text-dark-900 text-2xl ml-0.5" />
           </div>
         </div>
@@ -77,7 +77,7 @@ export default function GalleryCard({ clip, galleryId, onPlay, index = 0 }: Gall
           {clip.description}
         </p>
         {clip.location && (
-          <div className="flex items-center gap-1 text-white/30 text-xs">
+          <div className="flex items-center gap-1 text-white/50 text-xs">
             <HiMapPin size={12} />
             <span>{clip.location}</span>
           </div>

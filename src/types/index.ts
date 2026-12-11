@@ -40,9 +40,9 @@ export interface SiteConfig {
   description: string;
   email: string;
   social: {
-    instagram: string;
-    youtube: string;
-    vimeo: string;
+    instagram?: string;
+    youtube?: string;
+    vimeo?: string;
   };
   heroVideoUrl: string;
   heroPosterUrl: string;

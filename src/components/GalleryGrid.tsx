@@ -36,7 +36,7 @@ export default function GalleryGrid({ galleries, showFilter = true }: GalleryGri
               key={cat}
               onClick={() => setActiveCategory(cat)}
               aria-pressed={activeCategory === cat}
-              className={`relative px-4 py-2 text-sm font-medium rounded-sm transition-all duration-300 ${
+              className={`relative px-4 py-2 text-sm font-medium rounded transition-all duration-300 ${
                 activeCategory === cat
                   ? 'text-dark-900'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
@@ -44,7 +44,7 @@ export default function GalleryGrid({ galleries, showFilter = true }: GalleryGri
             >
               {activeCategory === cat && (
                 <div
-                  className="absolute inset-0 bg-gold rounded-sm"
+                  className="absolute inset-0 bg-gold rounded"
                 />
               )}
               <span className="relative z-10 capitalize">{cat}</span>

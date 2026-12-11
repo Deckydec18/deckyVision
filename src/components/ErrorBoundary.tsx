@@ -27,7 +27,7 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
       return (
         <div className="min-h-[60vh] flex items-center justify-center px-4">
           <div className="text-center space-y-6 max-w-lg">
-            <p className="font-display text-6xl text-gradient-gold tracking-wider">
+            <p className="font-display text-6xl text-gold tracking-wide">
               OOPS
             </p>
             <h1 className="font-display text-2xl text-white tracking-wider">

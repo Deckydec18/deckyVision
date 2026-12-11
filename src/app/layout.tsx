@@ -58,7 +58,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${bebasNeue.variable}`}>
-      <body className="grain-overlay">
+      <body>
         <a
           href="#main-content"
           className="skip-link"

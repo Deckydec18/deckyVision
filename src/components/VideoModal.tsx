@@ -831,7 +831,7 @@ export default function VideoModal({ clip, onClose }: VideoModalProps) {
               {downloadProps && (
                 <a
                   {...downloadProps}
-                  className="ml-auto inline-flex items-center gap-2 rounded-sm border border-gold/40 px-4 py-2 text-xs font-semibold tracking-wide text-gold transition-colors hover:bg-gold hover:text-dark-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
+                  className="ml-auto inline-flex items-center gap-2 rounded border border-gold/40 px-4 py-2 text-xs font-semibold tracking-wide text-gold transition-colors hover:bg-gold hover:text-dark-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-light"
                 >
                   <HiArrowDownTray size={16} />
                   Download clip

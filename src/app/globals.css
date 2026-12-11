@@ -94,21 +94,6 @@
 
 /* ===== Custom Utilities ===== */
 @layer utilities {
-  .text-gradient-gold {
-    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .bg-gradient-gold {
-    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
-  }
-
-  .border-gradient-gold {
-    border-image: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark)) 1;
-  }
-
   .text-balance {
     text-wrap: balance;
   }
@@ -125,14 +110,6 @@
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.05);
-  }
-
-  .glow-gold {
-    box-shadow: 0 0 20px rgba(200, 164, 90, 0.15), 0 0 60px rgba(200, 164, 90, 0.05);
-  }
-
-  .glow-gold-strong {
-    box-shadow: 0 0 30px rgba(200, 164, 90, 0.3), 0 0 80px rgba(200, 164, 90, 0.1);
   }
 
   .line-clamp-2 {
@@ -155,7 +132,7 @@
   /* Magnetic button effect */
   .btn-primary {
     @apply relative inline-flex items-center gap-2 px-8 py-4 bg-gold text-dark-900 font-semibold
-           rounded-sm transition-all duration-300 ease-out
+           rounded transition-all duration-300 ease-out
            hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20
            active:scale-95;
   }
@@ -163,7 +140,7 @@
   .btn-secondary {
     @apply relative inline-flex items-center gap-2 px-8 py-4
            border border-white/20 text-white font-medium
-           rounded-sm transition-all duration-300 ease-out
+           rounded transition-all duration-300 ease-out
            hover:border-gold hover:text-gold hover:bg-white/5
            active:scale-95;
   }
@@ -183,43 +160,17 @@
     @apply max-w-7xl mx-auto;
   }
 
-  /* Gold underline accent */
-  .accent-line {
-    @apply w-16 h-0.5 bg-gradient-gold rounded-full;
+  /* Section kicker label — the site's single signature accent */
+  .kicker {
+    @apply block text-gold text-[13px] font-medium tracking-[0.2em] uppercase;
   }
 
   /* Card hover effect */
   .card-hover {
-    @apply transition-all duration-500 ease-out
+    @apply transition-all duration-300 ease-out
            hover:shadow-xl hover:shadow-black/30
            hover:-translate-y-1;
   }
-}
-
-/* ===== Animations ===== */
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-@keyframes float-gentle {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  33% { transform: translateY(-10px) rotate(1deg); }
-  66% { transform: translateY(-5px) rotate(-1deg); }
-}
-
-@keyframes reveal-line {
-  0% { width: 0; }
-  100% { width: 100%; }
-}
-
-.animate-shimmer {
-  animation: shimmer 3s ease-in-out infinite;
-  background-size: 200% auto;
-}
-
-.animate-float-gentle {
-  animation: float-gentle 8s ease-in-out infinite;
 }
 
 /* Hero video overlay gradient */
@@ -231,22 +182,6 @@
     rgba(0, 0, 0, 0.3) 60%,
     rgba(6, 6, 6, 0.95) 100%
   );
-}
-
-/* Grain texture overlay — scoped to content area, lower z-index */
-.grain-overlay::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.015;
-  z-index: 50;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  will-change: auto;
-  contain: strict;
 }
 
 /* Hide scrollbar for specific elements */

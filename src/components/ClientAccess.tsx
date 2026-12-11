@@ -109,7 +109,7 @@ export default function ClientAccess({ gallery }: ClientAccessProps) {
                   setError(false);
                 }}
                 placeholder="Enter access code"
-                className={`w-full px-4 py-4 bg-dark-600 border rounded-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-gold/50 transition-all ${
+                className={`w-full px-4 py-4 bg-dark-600 border rounded text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-gold/50 transition-all ${
                   error ? 'border-red-500/50' : 'border-white/10'
                 }`}
                 autoFocus

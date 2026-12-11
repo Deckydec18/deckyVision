@@ -10,7 +10,6 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/gallery', label: 'Gallery' },
-  { href: '/client', label: 'Client Portal' },
   { href: '/contact', label: 'Contact' },
 ];
 

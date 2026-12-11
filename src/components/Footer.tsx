@@ -18,7 +18,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-white/70 text-sm leading-relaxed max-w-sm">
-              {siteConfig.tagline}. Building my portfolio and offering affordable aerial content while gaining experience.
+              {siteConfig.tagline}, based in Glasgow, Scotland.
             </p>
           </div>
 
@@ -51,33 +51,39 @@ export default function Footer() {
               Connect
             </h3>
             <div className="flex items-center gap-4">
-              <a
-                href={siteConfig.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/5 text-white/60 hover:text-gold hover:bg-white/10 transition-all duration-300"
-                aria-label="Instagram"
-              >
-                <FaInstagram size={18} />
-              </a>
-              <a
-                href={siteConfig.social.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/5 text-white/60 hover:text-gold hover:bg-white/10 transition-all duration-300"
-                aria-label="YouTube"
-              >
-                <FaYoutube size={18} />
-              </a>
-              <a
-                href={siteConfig.social.vimeo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/5 text-white/60 hover:text-gold hover:bg-white/10 transition-all duration-300"
-                aria-label="Vimeo"
-              >
-                <FaVimeoV size={18} />
-              </a>
+              {siteConfig.social.instagram && (
+                <a
+                  href={siteConfig.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-full bg-white/5 text-white/60 hover:text-gold hover:bg-white/10 transition-colors duration-300"
+                  aria-label="Instagram"
+                >
+                  <FaInstagram size={18} />
+                </a>
+              )}
+              {siteConfig.social.youtube && (
+                <a
+                  href={siteConfig.social.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-full bg-white/5 text-white/60 hover:text-gold hover:bg-white/10 transition-colors duration-300"
+                  aria-label="YouTube"
+                >
+                  <FaYoutube size={18} />
+                </a>
+              )}
+              {siteConfig.social.vimeo && (
+                <a
+                  href={siteConfig.social.vimeo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-full bg-white/5 text-white/60 hover:text-gold hover:bg-white/10 transition-all duration-300"
+                  aria-label="Vimeo"
+                >
+                  <FaVimeoV size={18} />
+                </a>
+              )}
               <a
                 href={`mailto:${siteConfig.email}`}
                 className="p-3 rounded-full bg-white/5 text-white/60 hover:text-gold hover:bg-white/10 transition-all duration-300"
@@ -97,8 +103,8 @@ export default function Footer() {
           <p className="text-white/30 text-xs">
             &copy; {year} {siteConfig.name}. All rights reserved.
           </p>
-          <p className="text-white/20 text-xs">
-            Crafted with passion for aerial storytelling
+          <p className="text-white/40 text-xs">
+            Aerial storytelling from Scotland
           </p>
         </div>
       </div>
